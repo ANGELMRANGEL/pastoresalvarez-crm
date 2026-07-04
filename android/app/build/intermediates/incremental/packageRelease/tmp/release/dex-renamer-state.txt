@@ -1,0 +1,4 @@
+#Wed Jun 17 17:35:36 VET 2026
+base.0=/Volumes/MacMiniDock/Webs/pastoresalvarez.com/android/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+renamed.0=classes.dex
+path.0=classes.dex

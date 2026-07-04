@@ -1,0 +1,426 @@
+    /* Estilos Reutilizados de sv.html */
+    .activity-status {
+        margin-top: 10px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        flex-direction: row;
+    }
+
+    .activity-status input[type="checkbox"] {
+        display: none;
+    }
+
+    .activity-status label {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-weight: 500;
+        color: #333;
+        background-color: #f0f2f5;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .activity-status input[type="checkbox"]:checked+label {
+        background-color: #28a745;
+        color: #fff;
+    }
+
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        resize: vertical;
+        min-height: 60px;
+        font-size: 1em;
+    }
+
+    .form-group textarea:focus {
+        border-color: #314a60;
+        box-shadow: 0 0 8px rgba(49, 74, 96, 0.2);
+        outline: none;
+    }
+
+    .login-container h1 {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+    }
+
+    .login-container p {
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 0.85em;
+    }
+
+    body.view-seguimiento {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #003764 0%, #001d35 100%);
+        background-attachment: fixed;
+        color: #333;
+        margin: 0;
+    }
+
+    .login-container {
+        transform: translate(0px, -5%);
+    }
+
+    .view.active {
+        background-color: var(--primary-color);
+    }
+
+    .card-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-grow: 1;
+    }
+
+    .age-range {
+        padding-left: 10px;
+        color: #666;
+        font-size: 0.9em;
+        text-align: right;
+    }
+
+    .footer-btn .icon-active {
+        display: none;
+    }
+
+    .footer-btn .icon-normal {
+        display: block;
+    }
+
+    .footer-btn.active .icon-normal {
+        display: none;
+    }
+
+    .footer-btn.active .icon-active {
+        display: block;
+    }
+
+    .footer-btn img {
+        height: 22px;
+        width: auto;
+    }
+
+    .detail-item {
+        display: flex;
+        align-items: center;
+        padding: 4px 0;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .detail-item>strong {
+        flex-shrink: 0;
+        width: 150px;
+    }
+
+    .btn-edit-alma {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-color: #003764;
+        color: #ffffff !important;
+        display: grid;
+        place-items: center;
+        font-size: 0.9rem;
+        text-decoration: none;
+        box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #003764;
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-left: 15px;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .btn-edit-alma i {
+        display: block;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1 !important;
+        text-align: center;
+    }
+
+    .btn-edit-alma:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #00ddffdb;
+    }
+
+    #modal-header-content {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Estilos para acciones de teléfono */
+    .phone-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .phone-actions a {
+        display: block;
+        transition: transform 0.2s;
+    }
+
+    .phone-actions a:hover {
+        transform: scale(1.1);
+    }
+
+    .phone-actions img {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* --- NUEVOS ESTILOS PARA LA JERARQUÍA --- */
+
+    /* Botón para subir de nivel */
+    .nav-btn-back {
+        position: absolute;
+        background: transparent !important;
+        border: none !important;
+        font-size: 1.5rem !important;
+        /* Tamaño idéntico para ambos */
+        color: #ffffff !important;
+        /* Blanco sólido idéntico */
+        cursor: pointer;
+        padding: 10px;
+        /* Amplía el área táctil sutilmente */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+        text-decoration: none !important;
+        /* Vital por si usas <a> */
+        line-height: 1;
+    }
+
+    .nav-btn-back:hover {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+
+    /* Solo se usará en páginas sin un <header> estructurado */
+    .btn-back-absolute {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        z-index: 1001;
+    }
+
+    /* Contenedor de saludo y botón atrás */
+    .header-controls {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        /* Ocupa el ancho para alinear elementos */
+    }
+
+    /* Estilo para el subtexto en las tarjetas (Rol, Territorio, Estatus) */
+    .subtext {
+        color: #555;
+        font-size: 0.9em;
+        margin-top: 2px;
+    }
+
+    /* Círculo de total de puntos (Estilo de index2.html 'person-count') */
+    .total-points-circle {
+        font-size: 0.9em;
+        font-weight: bold;
+        color: #fff;
+        background-color: #007bff;
+        padding: 5px 12px;
+        border-radius: 20px;
+        flex-shrink: 0;
+        /* No se encoge */
+    }
+
+    /* --- INICIO MODIFICACIÓN: Estilos de puntos de index2.html --- */
+    /* Contenedor de puntos de colores (para Enlaces/Coordinadores/Obreros) */
+    .points-summary-dots {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        /* Espacio entre pares de punto-número */
+        margin-top: 0px;
+        flex-wrap: wrap;
+        /* Permitir que se envuelvan si no caben */
+    }
+
+    .points-summary-dots .dot-group {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        /* Espacio entre el punto y el número */
+        font-size: 0.9em;
+        color: #555;
+        font-weight: 500;
+    }
+
+    .points-summary-dots .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+    }
+
+    /* --- FIN MODIFICACIÓN --- */
+
+
+    /* Contenedor de puntos de colores (para Almas) - Se mantiene como estaba */
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        vertical-align: middle;
+        display: inline-block;
+        flex-shrink: 0;
+        margin-left: 6px;
+    }
+
+    /* Colores de los puntos (globales) */
+    .dot-blue {
+        background-color: #007bff;
+    }
+
+    .dot-green {
+        background-color: #28a745;
+    }
+
+    .dot-yellow {
+        background-color: #ffc107;
+    }
+
+    .dot-red {
+        background-color: #dc3545;
+    }
+
+    /* No se incluye .dot-orange para volver a la versión anterior */
+
+
+    /* Ajuste para que el total y los puntos quepan */
+    .card-info>div:first-child {
+        min-width: 0;
+        /* Permite que el nombre se acorte si es necesario */
+        flex-grow: 1;
+        /* Ocupa el espacio disponible */
+        margin-right: 10px;
+        /* Espacio antes del círculo total */
+    }
+
+    .card-info .name {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        /* Evita que nombres largos rompan el layout */
+    }
+
+    /* (NUEVO) Estilo para nombre y apellido en dos líneas para Almas */
+    .person-card.alma-card .card-info .name {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+        /* Ajusta el espaciado entre líneas */
+        white-space: normal;
+        /* Permite que el texto se divida */
+        overflow: visible;
+        text-overflow: clip;
+    }
+
+    /* Contenedor para el total (a la derecha) */
+    .points-container {
+        margin-left: auto;
+        /* Mueve el total a la derecha */
+        flex-shrink: 0;
+    }
+
+    /* Hacemos la tarjeta de persona un flexbox para alinear flecha */
+    .person-card {
+        display: flex;
+        align-items: center;
+        position: relative;
+        /* Necesario para posicionar la barra al fondo */
+        overflow: hidden;
+        /* Para que la barra respete los bordes redondeados */
+    }
+
+    /* Flecha para indicar que se puede hacer clic */
+    .chevron-right {
+        color: #ccc;
+        font-size: 1.5rem;
+        margin-left: 5px;
+        /* Espacio reducido, el total ya está a la derecha */
+        padding-left: 5px;
+        flex-shrink: 0;
+    }
+
+    /* Estilos para el formulario de edición */
+    #edit-person-modal .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+    }
+
+    #edit-person-modal label {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    #edit-person-modal input[type="text"],
+    #edit-person-modal input[type="tel"],
+    #edit-person-modal input[type="date"],
+    #edit-person-modal select {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1em;
+        width: 100%;
+        box-sizing: border-box;
+        color: #333333;
+    }
+
+    /* --- INICIO: Estilos Dinámicos para Inputs de Login --- */
+    .login-container input {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: white;
+        /* Asegura que el texto sea blanco */
+        width: 100%;
+        box-sizing: border-box;
+        /* Asegura que el padding no aumente el ancho total */
+        outline: none;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        /* Borde sutil por defecto */
+        transition: border-color 0.3s ease;
+        /* Transición suave */
+    }
+
+    /* Cuando el usuario hace clic en el input */
+    .login-container input:focus {
+        border-color: #00ddffdb;
+        /* Borde cian brillante al estar en foco */
+    }
+
+    /* Cuando el input tiene texto (y no está en foco) */
+    .login-container input:not(:placeholder-shown) {
+        border-color: rgba(255, 255, 255, 0.8);
+        /* Borde blanco sólido cuando está lleno */
+    }
+
+    #sw-version {
+        font-family: var(--font-main);
+        color: rgba(0, 0, 0, 0.4);
+        font-size: 11px;
+        padding: 10px 27px 10px 25px;
+        text-align: left;
+        font-weight: 400;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-right: auto;
+    }

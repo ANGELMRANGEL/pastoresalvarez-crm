@@ -1,0 +1,17 @@
+# Ignorar credenciales y configuraciones locales
+.vscode/
+.idea/
+.DS_Store
+*.zip
+*.rar
+*.sql
+*.log
+error_log
+
+# Ocultar bases de datos específicas de conexión y configuración
+db/
+*.db
+db_config.php
+config.php
+db.php
+.env

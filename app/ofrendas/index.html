@@ -1,0 +1,1788 @@
+<!-- /Volumes/MacMini Dock/Webs/pastoresalvarez.com/ofrendas/index.html -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Registro de Ofrendas</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="description" content="Registra tu ofrenda, diezmo o primicia.">
+    <meta property="og:title" content="Ofrendas - Sistema Vida">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* --- Estilos base --- */
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            overflow: hidden;
+        }
+
+        /* MODIFICADO: El fondo con la misma técnica del formulario de reservas, en branding azul */
+        .view {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: radial-gradient(circle, #1e4f8a 0%, #0a2540 125%);
+        }
+
+        /* Header */
+        .app-header {
+            display: none;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .app-main {
+            padding: 36px 24px 300px 24px;
+            /* Aumentado bottom a 300px */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* MODIFICADO: El contenedor con la sombra exacta (shadow-2xl) y bordes (rounded-2xl) */
+        .form-container {
+            background-color: #ffffff;
+            border-radius: 16px;
+            /* Esto es exactamente la clase rounded-2xl de Tailwind */
+            box-shadow: 0 10px 40px -5px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* Form Elements */
+        fieldset {
+            border: none;
+            padding: 0;
+            margin-bottom: 0px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        legend {
+            font-weight: 700;
+            font-size: 1em;
+            color: #0a2540;
+            margin-bottom: 10px;
+            padding-bottom: 0px;
+            border-bottom: 2px solid #e0e0e0;
+            display: block;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #dcdcdc;
+            box-sizing: border-box;
+            font-size: 1em;
+            background-color: #fdfdfd;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+        /* Banner */
+        .form-banner {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .form-content {
+            padding: 30px;
+            padding-top: 10px;
+        }
+
+        /* Buttons */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 0px;
+        }
+
+        /* Payment Grid (Botonera) */
+        .payment-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-payment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            background-color: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: #555;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .btn-payment:hover {
+            border-color: #007bff;
+            background-color: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-payment.active {
+            border-color: #007bff;
+            background-color: #e7f1ff;
+            color: #007bff;
+        }
+
+        .btn-payment i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .btn-payment img {
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Ajustes de tamaño independientes por logo */
+        .btn-payment[data-value="Pago Móvil"] img {
+            height: 52px;
+        }
+
+        .btn-payment[data-value="Transferencia"] img {
+            height: 45px;
+            transform: translateX(-1%);
+        }
+
+        .btn-payment[data-value="Zelle"] img {
+            height: 30px;
+        }
+
+        .btn-payment[data-value="Binance"] img {
+            height: 35px;
+        }
+
+        .btn-payment[data-value="PayPal"] img {
+            height: 35px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #28a745;
+            transition: width 0.5s ease-in-out;
+            border-radius: 4px;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-weight: 700;
+            color: #0a2540;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        /* --- Flechas de Navegación Inteligentes --- */
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 12px;
+        }
+
+        .nav-arrow {
+            background: none;
+            border: none;
+            color: #0a2540;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-arrow:hover {
+            color: #007bff;
+            transform: scale(1.2);
+        }
+
+        .nav-arrow:active {
+            transform: scale(0.9);
+        }
+
+        .nav-arrow.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Payment Info Box (Paso 3) */
+        .payment-info-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .payment-data-col {
+            flex: 1;
+        }
+
+        .payment-logo-col {
+            flex: 0 0 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-logo-col img {
+            max-width: 100%;
+            height: auto;
+            max-height: 60px;
+            object-fit: contain;
+        }
+
+        .data-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            border-bottom: 1px dashed #e0e0e0;
+            padding-bottom: 4px;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .data-label {
+            color: #666;
+            margin-right: 5px;
+        }
+
+        .data-value {
+            font-weight: 600;
+            color: #333;
+            word-break: break-all;
+            margin-right: 5px;
+            flex-grow: 1;
+            text-align: right;
+        }
+
+        .btn-copy {
+            background: none;
+            border: none;
+            color: #007bff;
+            cursor: pointer;
+            font-size: 1.1em;
+            padding: 2px 5px;
+            transition: color 0.2s;
+        }
+
+        .btn-copy:hover {
+            color: #0056b3;
+        }
+
+        .btn-copy-all {
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #495057;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .btn-copy-all:hover {
+            background-color: #dee2e6;
+            color: #212529;
+        }
+
+        /* --- Modern File Upload --- */
+        .file-upload-wrapper {
+            border: 2px dashed #dcdcdc;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #fdfdfd;
+            position: relative;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .file-upload-wrapper:hover,
+        .file-upload-wrapper.dragover {
+            border-color: #007bff;
+            background-color: #f0f8ff;
+        }
+
+        .file-upload-wrapper.error {
+            border-color: #dc3545;
+            background-color: #fff8f8;
+        }
+
+        .file-preview-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            object-fit: contain;
+        }
+
+        .btn-remove-file {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+
+        .btn-remove-file:hover {
+            transform: scale(1.1);
+        }
+
+        /* Utilities */
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            min-width: 250px;
+            max-width: 300px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f1f1f1;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #555;
+            font-size: 1.2em;
+            transition: background 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .input-error {
+            border-color: #dc3545 !important;
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25) !important;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .iti {
+            width: 100%;
+        }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 300px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 10px;
+            position: fixed;
+            z-index: 1001;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 90px;
+            font-size: 17px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.5s, bottom 0.5s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            bottom: 90px;
+            opacity: 1;
+        }
+
+        #toast.success {
+            background-color: #28a745;
+        }
+
+        #toast.error {
+            background-color: #dc3545;
+        }
+
+        /* Input Icon Wrapper */
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #28a745;
+            display: none;
+            pointer-events: none;
+            font-size: 1.2em;
+        }
+
+        .input-icon.show {
+            display: block;
+            animation: popIcon 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .input-icon.new-user {
+            color: #007bff;
+        }
+
+        @keyframes popIcon {
+            0% {
+                transform: translateY(-50%) scale(0);
+                opacity: 0;
+            }
+
+            60% {
+                transform: translateY(-50%) scale(1.2);
+            }
+
+            100% {
+                transform: translateY(-50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Success View */
+        #success-view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #f4f7f6;
+            z-index: 2000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .animate-pop-in {
+            animation: popIn 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .form-content {
+                padding: 20px;
+                padding-top: 10px;
+            }
+
+            .section-title {
+                font-size: 1.2em;
+            }
+
+            .payment-grid {
+                gap: 10px;
+            }
+
+            .btn-payment {
+                padding: 15px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-height: 800px) {
+            .app-main {
+                padding-top: 3vh;
+                padding-bottom: 2vh;
+            }
+        }
+
+        /* --- Splash Screen --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* MODIFICADO: El fondo con la misma técnica, en branding azul */
+            background: radial-gradient(circle, #1e4f8a 0%, #0a2540 125%);
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .splash-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: splashExit 0.5s ease-in forwards 1.5s;
+        }
+
+        #splash-sobre {
+            width: 80px;
+            max-width: 40vw;
+            animation: sobreEnter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        #splash-letras {
+            width: 90px;
+            max-width: 60vw;
+            margin-top: 20px;
+            opacity: 0;
+            animation: letrasEnter 0.5s ease-out forwards 0.4s;
+        }
+
+        @keyframes sobreEnter {
+            from {
+                transform: translateX(-100vw);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes letrasEnter {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes splashExit {
+            to {
+                transform: translateX(100vw);
+                opacity: 0;
+            }
+        }
+
+        .app-footer p {
+            font-family: 'Jersey 10', sans-serif;
+            color: #e5e7eb;
+            /* Equivalente a text-gray-200 */
+            font-size: 12px;
+            /* Equivalente a text-sm/base para esta fuente */
+            letter-spacing: 0.15em;
+            /* Equivalente a tracking-widest */
+            margin: 0;
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        /* --- GLOBAL NAVIGATION (Branding) --- */
+        .btn-volver {
+            position: absolute !important;
+            top: 57% !important;
+            left: -6px !important;
+            transform: translateY(-50%) !important;
+            color: white !important;
+            font-size: 1.5rem !important;
+            text-decoration: none !important;
+            z-index: 10 !important;
+            /* background: rgba(0, 0, 0, 0.2) !important; */
+            border-radius: 50% !important;
+            width: 44px !important;
+            height: 44px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            pointer-events: auto !important;
+            transition: all 0.3s ease !important;
+            -webkit-tap-highlight-color: transparent !important;
+            /* backdrop-filter: blur(4px); */
+        }
+
+        .banner-wrapper {
+            position: relative;
+            width: 100%;
+            line-height: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-content">
+            <img src="assets/sobre.png" id="splash-sobre" alt="Sobre">
+            <img src="assets/letras.png" id="splash-letras" alt="Letras">
+        </div>
+    </div>
+
+    <div id="main-view" class="view">
+        <main class="app-main">
+            <div class="form-container">
+                <div class="banner-wrapper">
+                    <a href="../../index.html" class="btn-volver" title="Volver al Portal"><i
+                            class="fas fa-chevron-left"></i></a>
+                    <img src="assets/banner.png" alt="Banner Ofrendas" class="form-banner">
+                </div>
+                <div class="form-content">
+                    <div class="progress-header">
+                        <button type="button" id="nav-prev" class="nav-arrow hidden" title="Paso Anterior">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="progress-text">Paso 1 de 4</div>
+                        <button type="button" id="nav-next" class="nav-arrow hidden" title="Paso Siguiente">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <form id="ofrenda-form">
+                        <!-- El contenido del formulario se inyecta vía JS -->
+                    </form>
+                </div>
+            </div>
+        </main>
+        <footer class="app-footer">
+            <p>RED ÁLVAREZ BY AMWEB</p>
+        </footer>
+    </div>
+
+    <div id="toast"></div>
+
+    <div id="payment-modal" class="modal-overlay" onclick="if(event.target === this) closePaymentModal()">
+        <div class="modal-content">
+            <button type="button" class="modal-close-btn" onclick="closePaymentModal()">&times;</button>
+            <h3 style="margin-top: 0; margin-bottom: 15px; color: #0a2540; text-align: center; font-size: 1.3em;">Datos
+                de Pago</h3>
+            <div id="payment-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="success-view">
+        <div style="font-size: 4em; margin-bottom: 20px;">✨</div>
+        <h1 class="animate-pop-in" style="color: #0a2540; font-size: 2em; text-align: center; margin-bottom: 10px;">
+            ¡Ofrenda Recibida!</h1>
+        <p style="text-align: center; color: #555; font-size: 1.1em;">"Dios ama al dador alegre."<br>2 Corintios 9:7</p>
+        <button type="button" id="restart-button" class="btn-submit"
+            style="margin-top: 40px; max-width: 200px; background-color: #28a745;">Nueva Ofrenda</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
+    <script>
+        // --- Estado y Datos ---
+        let currentStep = 1;
+        const totalSteps = 4;
+        const antiCache = '?v=1.0.6'; // Versión estática para permitir caché
+        let formData = {
+            cedula_de_identidad: '',
+            nombre_y_apellido: '',
+            telefono: '',
+            forma_de_pago: '',
+            monto: '',
+            comprobante_ultimos_6_digitos: '',
+            fecha_de_la_transaccion: new Date().toISOString().split('T')[0], // Fecha hoy por defecto
+            peticion_de_oracion: ''
+        };
+        let selectedFile = null; // Variable para persistir el archivo entre pasos
+
+        const formContainer = document.getElementById('ofrenda-form');
+        const progressBarFill = document.querySelector('.progress-bar-fill');
+        const progressText = document.querySelector('.progress-text');
+        let iti; // Instancia de intl-tel-input
+
+        // --- Datos de Pago ---
+        const paymentDetails = {
+            'Pago Móvil': {
+                logo: 'assets/pmovil.png' + antiCache,
+                fields: [
+                    { label: 'Teléfono', value: '04128031604' },
+                    { label: 'RIF', value: 'J303353991' },
+                    { label: 'Banco', value: 'Banesco' },
+                ],
+                copyAllValue: "0134\nJ303353991\n04128031604"
+            },
+            'Transferencia': {
+                logo: 'assets/transferencia.png' + antiCache,
+                fields: [
+                    { label: 'Cuenta', value: '01340783567831014109' },
+                    { label: 'RIF', value: 'J303353991' },
+                    { label: 'Nombre', value: 'Vision Don Divino Intnal' }
+                ],
+                copyAllValue: "01340783567831014109\nJ303353991\nVision Don Divino Intnal"
+            },
+            'Binance': {
+                logo: 'assets/binance.png' + antiCache,
+                fields: [
+                    { label: 'Correo', value: 'adoracionsinlimites2@gmail.com' }
+                ]
+            },
+            'PayPal': {
+                logo: 'assets/paypal.png' + antiCache,
+                fields: [
+                    { label: 'Correo', value: 'adoracionsinlimites2@gmail.com' }
+                ]
+            },
+            'Zelle': {
+                logo: 'assets/zelle.png' + antiCache,
+                fields: [
+                    { label: 'Correo', value: 'semillas@dondivino.org' }
+                ]
+            }
+        };
+
+        // --- Definición de Pasos ---
+        const steps = {
+            1: `
+                <div style="text-align: justify;margin-bottom: 0px;color: #555;padding: 1em;font-size: 0.95em;line-height: 1.5;font-style: italic;padding-top: 0rem;">
+                    <p style="margin-bottom: 10px; ">Es una bendición que hayas dispuesto en tu corazón presentar tu diezmo y ofrenda, estamos seguros que los graneros de tu hogar serán bendecidos, y así podrás bendecir a otros.</p>
+                    <p style="font-size: 0.85em; font-weight: 700; color: #0a2540;">Pastores Juan Luís y Aurelia Álvarez.</p>
+                </div>
+                <fieldset>
+                    <legend></legend>
+                    <div class="form-group">
+                        <label for="cedula_de_identidad">Cédula de Identidad</label>
+                        <input type="number" id="cedula_de_identidad" name="cedula_de_identidad" placeholder="Ej: 12345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nombre_y_apellido">Nombre y Apellido</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="nombre_y_apellido" name="nombre_y_apellido" placeholder="Tu nombre completo" required>
+                            <i id="nombre-check" class="fas fa-check-circle input-icon"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej: 04121234567" required>
+                    </div>
+                </fieldset>
+                <div class="button-group">
+                    <button type="button" id="next-button" class="btn-submit">Siguiente</button>
+                </div>
+            `,
+            2: `
+                <fieldset>
+                    <p style="text-align:center; color:#666; margin-bottom:20px;">Selecciona una opción:</p>
+                    <div class="payment-grid">
+                        <div class="btn-payment" onclick="selectPayment('Pago Móvil')" data-value="Pago Móvil">
+                            <img src="assets/pmovil.png${antiCache}" alt="Pago Móvil">
+                        </div>
+                        <div class="btn-payment" onclick="selectPayment('Transferencia')" data-value="Transferencia">
+                            <img src="assets/transferencia.png${antiCache}" alt="Transferencia">
+                        </div>
+                        <div class="btn-payment" onclick="selectPayment('Zelle')" data-value="Zelle">
+                            <img src="assets/zelle.png${antiCache}" alt="Zelle">
+                        </div>
+                        <div class="btn-payment" onclick="selectPayment('Binance')" data-value="Binance">
+                            <img src="assets/binance.png${antiCache}" alt="Binance">
+                        </div>
+                        <div class="btn-payment" onclick="selectPayment('PayPal')" data-value="PayPal">
+                            <img src="assets/paypal.png${antiCache}" alt="PayPal">
+                        </div>
+                    </div>
+                    <input type="hidden" id="forma_de_pago" name="forma_de_pago" required>
+                </fieldset>
+                <div class="button-group">
+                    <button type="button" id="back-button" class="btn-submit" style="background-color: #6c757d;">Atrás</button>
+                </div>
+            `,
+            3: `
+                <fieldset>
+                    <div style="text-align: center; margin: 20px; margin-top: 10px;">
+                        <button type="button" id="btn-view-payment-data" style="background: transparent; border: 2px solid #bdbdbd; border-radius: 8px; color: #3b3b3b; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.8em; padding: 5px; width: 100%; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                            <i class="fas fa-eye"></i> <span id="btn-payment-text">Ver datos de pago</span>
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label for="monto">Monto (Bs o $)</label>
+                        <input type="text" inputmode="decimal" id="monto" name="monto" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha_de_la_transaccion">Fecha de Transacción</label>
+                        <input type="date" id="fecha_de_la_transaccion" name="fecha_de_la_transaccion" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comprobante_ultimos_6_digitos">Referencia (Últimos 6 dígitos)</label>
+                        <input type="text" id="comprobante_ultimos_6_digitos" name="comprobante_ultimos_6_digitos" placeholder="Ej: 123456" required>
+                    </div>
+                    <div class="form-group">
+                        <label id="label_comprobante_imagen" style="display:block; margin-bottom:8px; font-weight:500; color:#555;">Capture de Transferencia</label>
+                        <div class="file-upload-wrapper" id="drop-zone">
+                            <input type="file" id="comprobante_imagen" name="comprobante_imagen" accept="image/*" style="display:none;">
+                            <div class="file-upload-content" id="upload-content">
+                                <i class="fas fa-cloud-upload-alt" style="font-size: 2.5em; color: #007bff; margin-bottom: 10px; opacity: 0.8;"></i>
+                                <p style="margin: 0; color: #666; font-size: 0.95em; font-weight: 500;">Toca para subir o arrastra la imagen aquí</p>
+                            </div>
+                            <div class="file-preview-container" id="preview-container" style="display:none;">
+                                <img id="image-preview" src="" alt="Vista previa">
+                                <button type="button" id="remove-file-btn" class="btn-remove-file" title="Eliminar imagen"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        <small id="help_comprobante_imagen" style="display:block; color:#888; margin-top:8px; font-size: 0.85em; text-align: center;"></small>
+                    </div>
+                </fieldset>
+                <div class="button-group">
+                    <button type="button" id="back-button" class="btn-submit" style="background-color: #6c757d;">Atrás</button>
+                    <button type="button" id="next-button" class="btn-submit">Siguiente</button>
+                </div>
+            `,
+            4: `
+                <fieldset>
+                    <div style="text-align: center; margin: 5px; margin-top: 25px; padding: 0 10px;">
+                        <div style="width: 55px; height: 55px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; box-shadow: 0 4px 10px rgba(33, 150, 243, 0.15);">
+                            <i class="fas fa-praying-hands" style="font-size: 32px; color: #1976d2;"></i>
+                        </div>
+                        <h3 style="color: #0a2540; font-size: 0.95em; font-weight: 800; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.3; font-style: italic;">
+                            Creemos en el poder de la oración
+                        </h3>
+                        <p style="text-align: center; color: #666; margin-bottom: 20px; font-style: italic; font-size: 0.95em; line-height: 1.6;">
+                            Si tienes alguna petición en este momento, compártela con nosotros, es un privilegio orar por ti.
+                        </p>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 30px;">
+                        <label for="peticion_de_oracion" style="font-weight: 600; color: #0a2540; margin-bottom: 12px; display: block; font-style: italic;"></label>
+                        <textarea id="peticion_de_oracion" name="peticion_de_oracion" rows="6" style="padding: 15px; font-size: 1em; line-height: 1.5; border-radius: 12px; border: 1px solid #ced4da; font-style: italic; background-color: #f8f9fa;" placeholder="Escribe tu petición aquí..." required></textarea>
+                    </div>
+                </fieldset>
+                <div class="button-group" style="margin-top: 15px;">
+                    <button type="button" id="back-button" class="btn-submit" style="background-color: #6c757d; font-style: italic;">Atrás</button>
+                    <button type="submit" class="btn-submit" style="background: linear-gradient(to right, #28a745, #218838); font-style: italic; font-weight: 700; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);">Enviar</button>
+                </div>
+            `
+        };
+
+        // --- Funciones Principales ---
+
+        function renderStep() {
+            // Reset de scroll instantáneo con micro-retraso para asegurar el cierre del teclado
+            setTimeout(() => {
+                const mainContent = document.querySelector('.app-main');
+                if (mainContent) mainContent.scrollTop = 0;
+            }, 50);
+
+            // Controlar visibilidad del footer (Solo paso 1)
+            const footer = document.querySelector('.app-footer');
+            if (footer) {
+                footer.style.display = currentStep === 1 ? 'block' : 'none';
+            }
+
+            // Actualizar barra de progreso
+            const progress = (currentStep / totalSteps) * 100;
+            progressBarFill.style.width = `${progress}%`;
+            progressText.textContent = `Paso ${currentStep} de ${totalSteps}`;
+
+            // Configurar Flechas Inteligentes
+            const navPrev = document.getElementById('nav-prev');
+            const navNext = document.getElementById('nav-next');
+
+            if (navPrev) {
+                navPrev.onclick = prevStep;
+                if (currentStep === 1) navPrev.classList.add('hidden');
+                else navPrev.classList.remove('hidden');
+            }
+
+            if (navNext) {
+                navNext.onclick = nextStep;
+            }
+
+            // Inyectar HTML
+            formContainer.innerHTML = steps[currentStep];
+
+            // Validación en tiempo real para la flecha derecha
+            const updateNextArrow = () => {
+                const navNext = document.getElementById('nav-next');
+                if (!navNext) return;
+
+                if (currentStep === totalSteps) {
+                    navNext.classList.add('hidden');
+                    return;
+                }
+
+                // Usamos la misma lógica de validación pero sin mostrar errores visuales
+                const requiredInputs = formContainer.querySelectorAll('[required]');
+                let isStepValid = true;
+                requiredInputs.forEach(input => {
+                    if (input.type === 'file') {
+                        // El capture solo es obligatorio si tiene el atributo 'required' (USD)
+                        if (input.hasAttribute('required') && !selectedFile) isStepValid = false;
+                    } else if (!input.value.trim()) {
+                        isStepValid = false;
+                    }
+                });
+
+                // Casos especiales (Monto)
+                if (currentStep === 3) {
+                    const montoInput = document.getElementById('monto');
+                    if (montoInput) {
+                        const isBs = ['Pago Móvil', 'Transferencia'].includes(formData.forma_de_pago);
+                        let val = montoInput.value.trim();
+                        if (isBs) val = val.replace(',', '.');
+                        let num = parseFloat(val);
+                        if (isNaN(num) || num <= 0) isStepValid = false;
+                    }
+                }
+
+                // Validación estricta de 6 dígitos para la flecha >
+                const refInput = document.getElementById('comprobante_ultimos_6_digitos');
+                if (refInput && refInput.value.trim().length > 0 && refInput.value.trim().length < 6) {
+                    isStepValid = false;
+                }
+
+                if (isStepValid) navNext.classList.remove('hidden');
+                else navNext.classList.add('hidden');
+            };
+
+            // Escuchar cambios en los inputs del paso actual
+            const currentInputs = formContainer.querySelectorAll('input, select, textarea');
+            currentInputs.forEach(input => {
+                input.addEventListener('input', updateNextArrow);
+                input.addEventListener('change', updateNextArrow);
+            });
+
+            // Verificación inicial del paso inmediata para evitar parpadeo
+            updateNextArrow();
+
+            // Inyectar información de pago en el Paso 3
+            if (currentStep === 3) {
+                const btnText = document.getElementById('btn-payment-text');
+                if (btnText) btnText.textContent = `Ver datos ${formData.forma_de_pago}`;
+
+                const modalBody = document.getElementById('payment-modal-body');
+                const details = paymentDetails[formData.forma_de_pago];
+
+                if (modalBody && details) {
+                    let rowsHtml = '';
+                    details.fields.forEach(field => {
+                        rowsHtml += `
+                            <div class="data-row">
+                                <span class="data-label">${field.label}:</span>
+                                <span class="data-value">${field.value}</span>
+                                <button type="button" class="btn-copy" onclick="copyToClipboard('${field.value}')" title="Copiar">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+                        `;
+                    });
+
+                    let copyAllBtn = '';
+                    if (details.copyAllValue) {
+                        copyAllBtn = `
+                            <div style="text-align: center; margin-top: 10px;">
+                                <button type="button" class="btn-copy-all" onclick="copyToClipboard(\`${details.copyAllValue.replace(/\n/g, '\\n')}\`)">
+                                    <i class="far fa-copy"></i> Copiar Datos Bancarios
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    modalBody.innerHTML = `
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <img src="${details.logo}" alt="${formData.forma_de_pago}" style="height: 60px; object-fit: contain;">
+                        </div>
+                        <div class="payment-info-box">
+                            <div class="payment-data-col" style="width: 100%;">${rowsHtml}</div>
+                        </div>
+                        ${copyAllBtn}
+                    `;
+                }
+
+                const btnView = document.getElementById('btn-view-payment-data');
+                if (btnView) {
+                    btnView.onclick = openPaymentModal;
+                }
+            }
+
+            // Ajustar etiqueta de monto según forma de pago (Paso 3)
+            if (currentStep === 3) {
+                const montoLabel = formContainer.querySelector('label[for="monto"]');
+                const montoInput = document.getElementById('monto');
+                const fileInput = document.getElementById('comprobante_imagen');
+                const fileLabel = document.getElementById('label_comprobante_imagen');
+                const fileHelp = document.getElementById('help_comprobante_imagen');
+
+                if (montoLabel && montoInput) {
+                    const isBs = ['Pago Móvil', 'Transferencia'].includes(formData.forma_de_pago);
+
+                    if (isBs) {
+                        montoLabel.textContent = 'Monto (Bolívares)';
+                        montoInput.placeholder = 'Ej: 1250,50';
+                        if (fileInput) fileInput.removeAttribute('required');
+                        if (fileLabel) fileLabel.innerHTML = 'Capture de Transferencia <span style="font-weight:normal; color:#888;">(Opcional)</span>';
+                        if (fileHelp) fileHelp.textContent = '';
+                    } else {
+                        montoLabel.textContent = 'Monto (Dólares)';
+                        montoInput.placeholder = 'Ej: 1250.50';
+                        if (fileInput) fileInput.setAttribute('required', 'required');
+                        if (fileLabel) fileLabel.innerHTML = 'Capture de Transferencia <span style="color:#dc3545;">*</span>';
+                        if (fileHelp) fileHelp.textContent = 'Por favor adjunta una imagen del comprobante.';
+                    }
+
+                    // --- Lógica de Entrada de Monto Manual ---
+
+
+                    montoInput.addEventListener('keydown', function (e) {
+                        const forbiddenKey = isBs ? '.' : ',';
+                        if (e.key === forbiddenKey) {
+                            e.preventDefault();
+                            return;
+                        }
+
+                        // Permitir solo números, el separador correspondiente, y teclas de control
+                        const allowedSeparator = isBs ? ',' : '.';
+                        const isControlKey = [
+                            'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Home', 'End'
+                        ].includes(e.key);
+
+                        if (!isControlKey && !/[0-9]/.test(e.key) && e.key !== allowedSeparator) {
+                            e.preventDefault();
+                        }
+
+                        // Evitar múltiples separadores
+                        if (e.key === allowedSeparator && this.value.includes(allowedSeparator)) {
+                            e.preventDefault();
+                        }
+                    });
+
+                    // Limpiar entrada en caso de pegar texto
+                    montoInput.addEventListener('input', function () {
+                        const allowedSeparator = isBs ? ',' : '.';
+                        const regex = new RegExp(`[^0-9${allowedSeparator === '.' ? '\\.' : ','}]`, 'g');
+                        let val = this.value.replace(regex, '');
+
+                        // Asegurar solo un separador
+                        const parts = val.split(allowedSeparator);
+                        if (parts.length > 2) {
+                            val = parts[0] + allowedSeparator + parts.slice(1).join('');
+                        }
+
+                        this.value = val;
+                        updateNextArrow();
+                    });
+
+                    // Inicializar valor
+                    if (!montoInput.value) {
+                        montoInput.value = "";
+                    }
+                }
+
+                // --- Lógica para el campo de Referencia (6 dígitos numéricos) ---
+                const refInput = document.getElementById('comprobante_ultimos_6_digitos');
+                if (refInput) {
+                    refInput.setAttribute('maxlength', '6');
+                    refInput.setAttribute('inputmode', 'numeric');
+                    refInput.addEventListener('input', function () {
+                        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+                        updateNextArrow(); // Re-validar flecha
+                    });
+                }
+
+                // --- Lógica del Modern File Upload ---
+                const dropZone = document.getElementById('drop-zone');
+                const uploadContent = document.getElementById('upload-content');
+                const previewContainer = document.getElementById('preview-container');
+                const imagePreview = document.getElementById('image-preview');
+                const removeBtn = document.getElementById('remove-file-btn');
+
+                if (dropZone && fileInput) {
+                    // Click para subir
+                    dropZone.addEventListener('click', (e) => {
+                        if (e.target !== removeBtn && !removeBtn.contains(e.target)) {
+                            fileInput.click();
+                        }
+                    });
+
+                    // Cambio en el input
+                    fileInput.addEventListener('change', function () {
+                        handleFiles(this.files);
+                    });
+
+                    // Eventos Drag & Drop
+                    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                        dropZone.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); }, false);
+                    });
+
+                    ['dragenter', 'dragover'].forEach(eventName => {
+                        dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+                    });
+
+                    ['dragleave', 'drop'].forEach(eventName => {
+                        dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+                    });
+
+                    dropZone.addEventListener('drop', (e) => {
+                        const dt = e.dataTransfer;
+                        const files = dt.files;
+                        fileInput.files = files; // Asignar al input real
+                        handleFiles(files);
+                    });
+
+                    // Eliminar archivo
+                    removeBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        fileInput.value = '';
+                        selectedFile = null;
+                        resetPreview();
+                    });
+
+                    function handleFiles(files) {
+                        if (files.length > 0) {
+                            const file = files[0];
+                            if (file.type.startsWith('image/')) {
+                                selectedFile = file; // Guardar en variable global
+                                const reader = new FileReader();
+                                reader.onload = (e) => {
+                                    imagePreview.src = e.target.result;
+                                    uploadContent.style.display = 'none';
+                                    previewContainer.style.display = 'flex';
+                                    dropZone.classList.remove('error');
+                                };
+                                reader.readAsDataURL(file);
+                            } else {
+                                showToast('Por favor selecciona un archivo de imagen válido.', 'error');
+                            }
+                        }
+                    }
+
+                    function resetPreview() {
+                        imagePreview.src = '';
+                        previewContainer.style.display = 'none';
+                        uploadContent.style.display = 'flex';
+                    }
+
+                    // Restaurar archivo si ya estaba seleccionado (al volver atrás)
+                    if (selectedFile) {
+                        const dt = new DataTransfer();
+                        dt.items.add(selectedFile);
+                        fileInput.files = dt.files;
+                        handleFiles(fileInput.files);
+                    }
+                }
+            }
+
+            // Restaurar valores guardados
+            const inputs = formContainer.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                if (input.type !== 'file' && formData[input.name]) {
+                    input.value = formData[input.name];
+                }
+            });
+
+            // Marcar botón activo si estamos en el paso 2
+            if (currentStep === 2 && formData.forma_de_pago) {
+                const buttons = document.querySelectorAll('.btn-payment');
+                buttons.forEach(btn => {
+                    const val = btn.getAttribute('data-value') || btn.innerText.trim();
+                    if (val === formData.forma_de_pago) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+
+            // Asignar eventos
+            const nextBtn = document.getElementById('next-button');
+            const backBtn = document.getElementById('back-button');
+            const submitBtn = formContainer.querySelector('button[type="submit"]');
+
+            if (nextBtn) nextBtn.addEventListener('click', nextStep);
+            if (backBtn) backBtn.addEventListener('click', prevStep);
+            if (submitBtn) submitBtn.addEventListener('click', submitForm);
+
+            // Auto-focus al primer input (DESACTIVADO para evitar apertura de teclado en móviles)
+            /*
+            if (currentStep !== 2) {
+                const firstInput = formContainer.querySelector('input, select, textarea');
+                if (firstInput) firstInput.focus();
+            }
+            */
+
+            // Lógica de búsqueda de Cédula (Solo Paso 1)
+            if (currentStep === 1) {
+                const cedulaInput = document.getElementById('cedula_de_identidad');
+                if (cedulaInput) {
+                    cedulaInput.addEventListener('input', async function () {
+                        const cedula = this.value.trim();
+                        if (cedula.length >= 6) {
+                            try {
+                                const response = await fetch('buscar_persona.php?cedula=' + cedula);
+                                const data = await response.json();
+
+                                // Verificar si el input ha cambiado mientras esperábamos la respuesta
+                                if (this.value.trim() !== cedula) return;
+
+                                const nombreInput = document.getElementById('nombre_y_apellido');
+                                if (data.success) {
+                                    if (nombreInput) {
+                                        nombreInput.value = data.nombre_completo;
+                                        formData.nombre_y_apellido = data.nombre_completo; // Actualizar estado
+                                        nombreInput.readOnly = true;
+                                        nombreInput.style.backgroundColor = '#e9ecef';
+
+                                        const checkIcon = document.getElementById('nombre-check');
+                                        if (checkIcon) checkIcon.className = 'fas fa-check-circle input-icon show';
+
+                                        const telefonoInput = document.getElementById('telefono');
+                                        if (telefonoInput && data.telefono) {
+                                            if (iti) {
+                                                // Detectar si es un número local de Venezuela para ajustar la bandera antes
+                                                const val = data.telefono.replace(/\D/g, '');
+                                                if (/^04(12|14|16|24|26)/.test(val) && iti.getSelectedCountryData().iso2 !== 've') {
+                                                    iti.setCountry('ve');
+                                                }
+                                                iti.setNumber(data.telefono);
+                                                formData.telefono = iti.isValidNumber() ? iti.getNumber() : data.telefono;
+                                            } else {
+                                                telefonoInput.value = data.telefono;
+                                                formData.telefono = data.telefono;
+                                            }
+                                        }
+                                    }
+                                } else if (nombreInput) {
+                                    nombreInput.readOnly = false;
+                                    nombreInput.style.backgroundColor = '#fdfdfd';
+                                    nombreInput.value = '';
+
+                                    const checkIcon = document.getElementById('nombre-check');
+                                    if (checkIcon) checkIcon.className = 'fas fa-user-plus input-icon show new-user';
+
+                                    const telefonoInput = document.getElementById('telefono');
+                                    if (telefonoInput) {
+                                        telefonoInput.value = '';
+                                    }
+                                }
+                            } catch (e) {
+                                console.error("Error buscando persona:", e);
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Inicializar intl-tel-input en el Paso 1
+            if (currentStep === 1) {
+                const phoneInput = document.getElementById('telefono');
+                if (phoneInput) {
+                    if (iti) iti.destroy();
+                    iti = window.intlTelInput(phoneInput, {
+                        initialCountry: "auto",
+                        geoIpLookup: callback => callback(""),
+                        separateDialCode: false,
+                        allowDropdown: false,
+                        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/utils.js",
+                    });
+                    phoneInput.addEventListener('input', () => {
+                        const val = phoneInput.value.replace(/\D/g, '');
+                        if (/^04(12|14|16|24|26)/.test(val) && iti.getSelectedCountryData().iso2 !== 've') {
+                            iti.setCountry('ve');
+                        }
+                    });
+                }
+            }
+        }
+
+        // Función específica para la botonera del paso 2
+        window.selectPayment = function (type) {
+            formData.forma_de_pago = type;
+            document.getElementById('forma_de_pago').value = type;
+
+            // Feedback visual
+            const buttons = document.querySelectorAll('.btn-payment');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Avanzar automáticamente después de una breve pausa
+            setTimeout(() => {
+                const mainContent = document.querySelector('.app-main');
+                if (mainContent) mainContent.scrollTop = 0;
+                nextStep();
+            }, 250);
+        };
+
+        window.copyToClipboard = function (text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copiado al portapapeles', 'success');
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        };
+
+        function saveCurrentData() {
+            const inputs = formContainer.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                if (input.name === 'telefono' && iti) {
+                    formData[input.name] = iti.isValidNumber() ? iti.getNumber() : input.value;
+                } else {
+                    formData[input.name] = input.value;
+                }
+            });
+        }
+
+        function validateStep() {
+            const inputs = formContainer.querySelectorAll('[required]');
+            let isValid = true;
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.classList.add('input-error');
+                    isValid = false;
+                } else {
+                    input.classList.remove('input-error');
+                }
+            });
+
+            // Validación de Monto (Paso 3)
+            if (currentStep === 3) {
+                const montoInput = document.getElementById('monto');
+                if (montoInput) {
+                    // Extraer valor numérico de la máscara (Quita todo lo que no sea dígito)
+                    let val = montoInput.value.trim();
+                    const isBs = ['Pago Móvil', 'Transferencia'].includes(formData.forma_de_pago);
+                    if (isBs) val = val.replace(',', '.');
+                    let num = parseFloat(val);
+
+                    if (isNaN(num) || num <= 0) {
+                        montoInput.classList.add('input-error');
+                        showToast('Por favor, ingresa un monto válido.', 'error');
+                        isValid = false;
+                    }
+                }
+            }
+
+            // Validación de Teléfono (Paso 1)
+            if (currentStep === 1 && iti) {
+                const phoneInput = document.getElementById('telefono');
+                if (phoneInput && !iti.isValidNumber()) {
+                    phoneInput.classList.add('input-error');
+                    showToast('El número de teléfono no es válido.', 'error');
+                    isValid = false;
+                }
+            }
+
+            // Validación de Referencia (Paso 3)
+            if (currentStep === 3) {
+                const refInput = document.getElementById('comprobante_ultimos_6_digitos');
+                if (refInput && refInput.value.trim() !== '') {
+                    if (!/^\d{6}$/.test(refInput.value.trim())) {
+                        refInput.classList.add('input-error');
+                        showToast('La referencia debe tener exactamente 6 dígitos.', 'error');
+                        isValid = false;
+                    }
+                }
+            }
+
+            // Validación de Capture (Paso 3)
+            if (currentStep === 3) {
+                const fileInput = document.getElementById('comprobante_imagen');
+                const isBs = ['Pago Móvil', 'Transferencia'].includes(formData.forma_de_pago);
+                // Solo es obligatorio si NO es Bs o si tiene el atributo required explícito
+                if (fileInput && !isBs && fileInput.hasAttribute('required') && fileInput.files.length === 0 && !selectedFile) {
+                    document.getElementById('drop-zone').classList.add('error');
+                    showToast('El capture de transferencia es obligatorio para esta forma de pago.', 'error');
+                    isValid = false;
+                }
+            }
+
+            if (!isValid) {
+                showToast('Por favor, completa los campos requeridos.', 'error');
+            }
+            return isValid;
+        }
+
+        function nextStep() {
+            if (validateStep()) {
+                const mainContent = document.querySelector('.app-main');
+                if (mainContent) setTimeout(() => { mainContent.scrollTop = 0; }, 50);
+                saveCurrentData();
+                currentStep++;
+                history.pushState({ step: currentStep }, null, "");
+                renderStep();
+            }
+        }
+
+        function prevStep() {
+            history.back();
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            if (!validateStep()) return;
+            saveCurrentData();
+
+            const submitBtn = formContainer.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Enviando...";
+
+            const dataToSend = new FormData();
+            for (const key in formData) {
+                let value = formData[key];
+                // Sanitizar monto para enviar al servidor (formato estándar 1234.56)
+                if (key === 'monto') {
+                    const isBs = ['Pago Móvil', 'Transferencia'].includes(formData.forma_de_pago);
+                    if (isBs) {
+                        // Bs: 1.234,56 -> 1234.56
+                        value = value.replace(/\./g, '').replace(',', '.');
+                    } else {
+                        // USD: 1,234.56 -> 1234.56
+                        value = value.replace(/,/g, '');
+                    }
+                }
+                dataToSend.append(key, value);
+            }
+            // Usar el archivo guardado globalmente en lugar de buscar el input en el DOM
+            // (Ya que el input desaparece al cambiar de paso)
+            if (selectedFile) {
+                dataToSend.append('comprobante_imagen', selectedFile);
+            }
+
+            try {
+                const response = await fetch('procesar_ofrendas.php', {
+                    method: 'POST',
+                    body: dataToSend
+                });
+
+                const text = await response.text();
+                let result;
+                try {
+                    result = JSON.parse(text);
+                } catch (err) {
+                    console.error("Respuesta no JSON:", text);
+                    throw new Error("Error en el servidor al procesar la ofrenda.");
+                }
+
+                if (result.success) {
+                    showSuccessView();
+                } else {
+                    showToast(result.message || 'Error al registrar.', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Enviar Ofrenda";
+                }
+            } catch (error) {
+                console.error(error);
+                showToast('Error de conexión. Intenta nuevamente.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Enviar Ofrenda";
+            }
+        }
+
+        // --- Efectos Visuales ---
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `show ${type}`;
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        function showSuccessView() {
+            document.getElementById('main-view').style.display = 'none';
+            document.getElementById('success-view').style.display = 'flex';
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 3000 };
+
+            function random(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function () {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        // --- Modal Functions ---
+        window.openPaymentModal = function () {
+            const modal = document.getElementById('payment-modal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 10);
+        };
+
+        window.closePaymentModal = function () {
+            const modal = document.getElementById('payment-modal');
+            modal.classList.remove('show');
+            setTimeout(() => { modal.style.display = 'none'; }, 300);
+        };
+
+        // Manejo del botón Atrás del navegador
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.step) {
+                document.getElementById('success-view').style.display = 'none';
+                document.getElementById('main-view').style.display = 'flex';
+                saveCurrentData();
+                currentStep = event.state.step;
+                renderStep();
+            }
+        });
+
+        // --- Inicialización ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Actualizar banner con anti-cache
+            const banner = document.querySelector('.form-banner');
+            if (banner) banner.src = 'assets/banner.png' + antiCache;
+
+            // Remover Splash Screen después de la animación
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.style.opacity = '0';
+                    setTimeout(() => {
+                        splash.style.display = 'none';
+                    }, 500);
+                }
+            }, 2100);
+
+            // Inicializar historial
+            history.replaceState({ step: 1 }, null, "");
+
+            renderStep();
+
+            // Reiniciar formulario
+            document.getElementById('restart-button').addEventListener('click', () => {
+                currentStep = 1;
+                formData = {
+                    cedula_de_identidad: '',
+                    nombre_y_apellido: '',
+                    telefono: '',
+                    forma_de_pago: '',
+                    monto: '',
+                    comprobante_ultimos_6_digitos: '',
+                    fecha_de_la_transaccion: new Date().toISOString().split('T')[0],
+                    peticion_de_oracion: ''
+                };
+                selectedFile = null;
+                document.getElementById('success-view').style.display = 'none';
+                document.getElementById('main-view').style.display = 'flex';
+                history.pushState({ step: 1 }, null, "");
+                renderStep();
+            });
+        });
+
+        // Ajuste para teclado virtual en móviles
+        document.addEventListener('focusin', (event) => {
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName)) {
+                setTimeout(() => {
+                    event.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+            }
+        });
+
+        // Super Fix para teclado (Visual Viewport)
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', () => {
+                if (window.visualViewport.height >= window.innerHeight * 0.85) {
+                    const main = document.querySelector('.app-main');
+                    if (main) main.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        }
+
+        // Reseteo de scroll cuando se oculta el teclado
+        document.addEventListener('focusout', () => {
+            setTimeout(() => {
+                const activeTag = document.activeElement ? document.activeElement.tagName : '';
+                if (!['INPUT', 'SELECT', 'TEXTAREA'].includes(activeTag)) {
+                    const main = document.querySelector('.app-main');
+                    if (main) main.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

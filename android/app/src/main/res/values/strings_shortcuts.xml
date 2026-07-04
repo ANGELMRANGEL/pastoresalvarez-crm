@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_name_0">Registrar Alma</string>
+    <string name="shortcut_short_name_0">Registro</string>
+    <string name="shortcut_name_1">Seguimiento de Almas</string>
+    <string name="shortcut_short_name_1">Seguimiento</string>
+</resources>

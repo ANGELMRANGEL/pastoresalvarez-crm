@@ -1,0 +1,298 @@
+        /* Estilos generales y layout */
+        :root {
+            --color-primario: #0a2540;
+            --color-primario-hover: #1e4a7b;
+            --color-acento: #fde68a;
+            --color-acento-texto: #c28b00;
+            --color-texto: #343a40;
+            --color-blanco: #ffffff;
+            --sombra-contenedor: 0 4px 15px rgba(0, 0, 0, 0.07);
+
+            /* New Blue Tones for Modernization */
+            --modern-blue-light: #e0f2f7; /* Very light blue */
+            --modern-blue-medium: #a7d9ed; /* Medium blue */
+            --modern-blue-dark: #4a90e2; /* A vibrant blue */
+            --modern-blue-text: #0a2540; /* Dark blue for text on light backgrounds */
+        }
+        body {
+            background-color: #e5e7eb;
+            color: var(--color-texto);
+            min-height: 100vh;
+            text-align: center;
+            font-family: "Helvetica Neue", sans-serif;
+            line-height: 1.2;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-container, .welcome-message {
+            flex: 1;
+            text-align: left;
+        }
+        .welcome-message {
+            text-align: right;
+            font-weight: bold;
+            color: white;
+        }
+        .dashboard-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: white;
+        }
+        .filter-container form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .filter-container label {
+            font-size: 0.9em;
+            color: #555;
+        }
+        .filter-container input[type="date"] {
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        .filter-container button {
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .filter-container button:hover {
+            background-color: var(--color-primario-hover);
+        }
+
+        .main-layout-container {
+            display: flex;
+            flex-grow: 1;
+                min-height: 80vh;
+        }
+
+        .content-area {
+            flex-grow: 1;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .dashboard-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-primario);
+            margin-bottom: 5px;
+        }
+        .dashboard-subtitle {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        /* Diseño de la cuadrícula de tarjetas */
+        .dashboard-grid {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: 2fr 1fr 1fr 2fr;
+            grid-template-areas:
+                "total_almas hacedores"
+                "total_almas hacedores"
+                "total_almas mentores"
+                "alcance mentores"
+                "acompanamiento calendario"
+                "formacion calendario";
+            width: 1108.08px; /* Reduced by 10% from 1231.2px */
+            margin: 0 auto; /* Center the grid */
+            flex-grow: 1;
+        }
+        /* Estilos de las tarjetas individuales con Glassmorphism */
+        .dashboard-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--sombra-premium);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-decoration: none;
+            color: var(--color-primario);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .dashboard-card:hover::before {
+            left: 100%;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .card-main-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .card-title {
+            font-size: 0.8em;
+            font-weight: 500;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--modern-blue-text); /* Use new blue text color */
+            line-height: 1.2;
+        }
+        .secondary-value-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            width: 100%;
+            margin-top: 0px;
+            font-size: 0.8em;
+            text-align: left;
+            color: #888;
+        }
+        .secondary-value-container span {
+            display: block;
+            color: var(--vibrant-blue-text);
+        }
+        /* Ajustes de tamaño y color según la jerarquía */
+        .total-almas-card,
+        .alcance-card,
+        .acompanamiento-card,
+        .formacion-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            text-align: left;
+        }
+        .total-almas-card {
+            grid-area: total_almas;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(214, 239, 255, 0.7) 100%);
+            padding: 25px;
+        }
+        .total-almas-card .card-title {
+            font-size: 1em;
+        }
+        .total-almas-card .card-value {
+            font-size: 3rem;
+            color: var(--modern-blue-text); /* Use new blue text color */
+        }
+        .alcance-card { grid-area: alcance; }
+        .acompanamiento-card { grid-area: acompanamiento; }
+        .formacion-card { grid-area: formacion; }
+        .hacedores-card { grid-area: hacedores; }
+        .mentores-card { grid-area: mentores; }
+
+.calendar-card {
+    grid-area: calendario;
+    padding: 0px 10px 20px 10px;
+    max-height: 250px;
+}
+        /* Estilos específicos para el calendario */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0px;
+    /* height: 7vh; */
+}
+user agent stylesheet
+
+.dashboard-card h3 {
+    text-align: center;
+    color: var(--color-primario);
+    border-bottom: none;
+    margin: 0px 0 0px 0!important;
+    font-size: 0.95rem;
+    color: #0a2540;
+    font-weight: 600;
+    padding: 0px;
+}
+.calendar-header button {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--color-primario);
+    transition: color 0.2s;
+    margin-top: 0px;
+    margin: 0px 0px;
+}
+        .calendar-days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            font-size: 0.7em;
+        }
+
+.calendar-day-header {
+    FONT-WEIGHT: 800;
+    font-weight: 600;
+    color: #a0a0a0;
+    padding: 0px 8px;
+}
+.calendar-day {
+    padding: 8px;
+    padding-left: 0px;
+    padding: 8px 4px 8px 4px;
+    font-size: 0.9em;
+    color: var(--color-texto);
+    gap: 5px;
+}
+        .calendar-day.empty-day {
+            visibility: hidden;
+        }
+
+.calendar-day.today {
+    background-color: #0a92ff;
+    font-weight: 500;
+    color: #ffffff;
+    border: 2px solid #0a92ff;
+}
+
+        /* Bloqueo de estructura para evitar reorganización */
+        @media (max-width: 1366px) {
+            .dashboard-grid {
+                grid-template-columns: 2fr 1fr;
+                grid-template-rows: 2fr 1fr 1fr 2fr;
+            }
+        }
+
+        .dashboard-container {
+    padding: 0px;
+    margin: 0px auto;
+}
+.currentMonthYear {
+    padding: 1px;
+    margin: 20px 60px 0px 60px;
+}
+h1 {color: white;}

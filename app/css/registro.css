@@ -1,0 +1,405 @@
+            /* Estilos para el campo de teléfono con botón de pegar */
+            .input-with-button {
+                display: flex;
+                align-items: center;
+                gap: 5px; /* Adjust spacing between input and button */
+            }
+            .input-with-button input {
+                flex-grow: 1;
+            }
+            .btn-paste {
+                padding: 10px 12px;
+                border: none;
+                border-radius: 8px;
+                background-color: #007bff; /* Blue */
+                color: #fff;
+                font-size: 1em;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .btn-paste:hover {
+                background-color: #0056b3;
+            }
+
+            /* Estilos para la Modal de Añadir Hacedor */
+            .modal-add-hacedor {
+                display: none; /* Oculto por defecto */
+                position: fixed;
+                z-index: 1000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                overflow: auto;
+                background-color: rgba(0,0,0,0.6);
+                justify-content: center;
+                align-items: center;
+            }
+            .modal-add-hacedor-content {
+                background-color: #fefefe;
+                padding: 25px;
+                border-radius: 12px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                width: 90vw;
+            }
+            
+            /* NUEVOS ESTILOS PARA UNIFICAR EL BOTÓN DE CIERRE */
+            .modal-close-button {
+                position: absolute;
+                top: 6px;
+                right: 18px;
+                color: #d30000;
+                font-size: 1.75em;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            .modal-close-button:hover,
+            .modal-close-button:focus {
+                color: black;
+                text-decoration: none;
+            }
+            
+            .modal-back-button {
+                position: absolute;
+                top: 25px;
+                left: 20px;
+                color: #888;
+                font-size: 2.5rem;
+                font-weight: 300;
+                cursor: pointer;
+                text-decoration: none;
+                line-height: 0.6;
+                transition: color 0.2s;
+            }
+            .modal-back-button:hover {
+                color: #333;
+            }
+
+            /* Asegurar que los contenedores de las modales tengan posición relativa */
+            .modal-content, .modal-add-hacedor-content {
+                position: relative;
+            }
+
+      
+        /* Estilos Globales Unificados */
+        body.view-registro { font-family: 'Inter', -apple-system, sans-serif; background-color: #f4f7f6; color: #333; overflow-x: hidden; }
+        .view { display: flex; flex-direction: column; height: 100%; } /* Change min-height to height */
+        .app-header { background-color: #0a2540; color: #fff; padding: 15px 20px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .section-title { margin: 0; font-size: 1.8em; font-weight: 600; }
+        .app-main { flex-grow: 1; padding: 20px; display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; } /* Add overflow-y: auto and -webkit-overflow-scrolling */
+        .form-container { background-color: #ffffff; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); max-width: 600px; width: 100%; padding: 30px; box-sizing: border-box; }
+        .form-container fieldset { border: none; padding: 0; margin-bottom: 25px; }
+        .form-container legend { font-weight: 700; font-size: 1.4em; color: #0a2540; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; display: block; width: 100%; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { font-weight: 500; color: #555; margin-bottom: 8px; display: block; font-size: 0.95em; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #dcdcdc; box-sizing: border-box; font-size: 1em; background-color: #fdfdfd; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #007bff; box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); outline: none; }
+        .btn-submit { width: 100%; padding: 14px; border: none; border-radius: 8px; background-color: #007bff; color: #fff; font-size: 1.1em; font-weight: 600; cursor: pointer; transition: background-color 0.3s ease; }
+        .btn-submit:hover { background-color: #0056b3; }
+        .hidden { display: none; }
+        .select-wrapper { position: relative; }
+        .select-wrapper::after {font-size: 0.7em; color: #555; position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+        .progress-bar { height: 8px; background-color: #e9ecef; border-radius: 4px; margin-bottom: 10px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; width: 0%; background-color: #007bff; transition: width 0.5s ease-in-out; border-radius: 4px; }
+        .progress-text { text-align: center; font-weight: 600; margin-bottom: 10px; color: #555; font-size: 0.9em; }
+        .button-group { display: flex; gap: 10px; }
+        .optional-label { color: green; font-size: 0.8em; font-weight: normal; margin-left: 5px; }
+
+        /* --- ESTILO UNIFICADO BOTÓN ATRÁS --- */
+        .nav-btn-back {
+            background: transparent !important;
+            border: none !important;
+            font-size: 1.5rem !important; /* Tamaño idéntico para ambos */
+            color: #ffffff !important; /* Blanco sólido idéntico */
+            cursor: pointer;
+            padding: 10px; /* Amplía el área táctil sutilmente */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            text-decoration: none !important; /* Vital por si usas <a> */
+            line-height: 1;
+        }
+
+        .nav-btn-back:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+      
+        .form-row {
+            display: flex;
+            gap: 20px; /* Adjust as needed for spacing */
+            width: 100%;
+        }
+        .form-row .form-group {
+            flex: 1; /* Distribute space equally */
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 300px;
+            background-color: #007bff;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1001;
+            left: 50%;
+            transform: translateX(-50%); /* Centering using transform */
+            bottom: 50px;
+            font-size: 17px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.5s, bottom 0.5s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            bottom: 50px;
+            opacity: 1;
+        }
+
+        #toast.success {
+            background-color: #28a745;
+        }
+
+        #toast.error {
+            background-color: #dc3545;
+        }
+        /* Contenedor para el campo de Necesidad Inmediata y el botón 911 */
+        .need-group-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+        }
+
+        .need-input-container {
+            flex: 3;
+        }
+
+        .need-button-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-911 {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: transparent;
+            color: #333;
+            border: 2px solid #333;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-911.active {
+            background-color: #dc3545;
+            color: #fff;
+            border-color: #dc3545;
+        }
+
+        /* Estilos para la modal 911 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            padding: 30px;
+            border: 1px solid #888;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 480px;
+            margin: 40px;
+            position: relative;
+            text-align: center; /* Added to center content */
+        }
+        
+        .modal-content-pin {
+            background-color: #fefefe;
+            padding: 30px;
+            border: 1px solid #888;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 478px;
+            position: relative;
+            text-align: center;
+            margin: 49px;
+            transform: translateY(-154px);
+        }
+        
+         .modal-content-pin h2 {
+             margin: 0px;
+             font-size: 1.2em;
+         }
+        .modal-content-pin p {
+             font-size: 0.85em;
+         }
+        #confirm-911-modal .modal-content {
+            padding: 30px;
+        }
+        #confirm-911-modal h2 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        #confirm-911-modal p {
+            font-size: 1.1em;
+            color: #555;
+        }
+        /* Asegura que la posición del tooltip sea relativa a la página */
+        #help-911-tooltip {
+            position: fixed;
+            display: none;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            z-index: 100000; /* Aumentado para estar sobre la modal */
+            width: 250px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        #welcome-modal .modal-content {
+            text-align: center;
+        }
+
+        #welcome-modal h2 {
+            margin-top: 0;
+        }
+
+        #welcome-modal ol {
+            text-align: left;
+            display: inline-block;
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        #welcome-modal .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+                #hacedor-info-modal .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+                #pez-info-modal .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #welcome-modal .close-button:hover,
+        #welcome-modal .close-button:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+                #hacedor-info-modal.close-button:hover,
+        #welcome-modal .close-button:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+                #pez-info-modal .close-button:hover,
+        #welcome-modal .close-button:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        .blurred {
+                filter: blur(5px);
+                pointer-events: none;
+                transition: filter 0.3s ease-in-out;
+            }
+
+            /* Estilos para la animación del nombre del hacedor */
+            .hacedor-name-group {
+                max-height: 0;
+                overflow: hidden;
+                opacity: 0;
+                transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+            }
+
+            .hacedor-name-group.hacedor-name-shown {
+                max-height: 100px; /* Ajusta esto según la altura real del contenido */
+                opacity: 1;
+            }
+
+            .iti { width: 100%; }
+
+            /* Placeholder con menor opacidad */
+            ::placeholder {
+                opacity: 0.4;
+            }
+
+/* Estilos para el modo Window Controls Overlay */
+:root {
+    --titlebar-area-height: env(titlebar-area-height, 30px);
+}
+
+@media (display-mode: window-controls-overlay) {
+  body {
+    padding-top: var(--titlebar-area-height);
+  }
+  .app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--titlebar-area-height);
+    -webkit-app-region: drag;
+    app-region: drag;
+  }
+}
+
+        /* Estilos para la vista de éxito (Fiesta en los Cielos) */
+        #success-view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #f4f7f6;
+            z-index: 2000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .animate-pop-in {
+            animation: popIn 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }

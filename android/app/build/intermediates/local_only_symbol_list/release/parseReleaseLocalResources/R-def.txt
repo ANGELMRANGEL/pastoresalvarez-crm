@@ -1,0 +1,28 @@
+R_DEF: Internal format may change without notice
+local
+color shortcut_background
+drawable ic_notification_icon
+drawable mono_1
+drawable progress_bar_states
+drawable shortcut_0
+drawable shortcut_1
+drawable shortcut_legacy_background
+drawable splash
+id webview
+layout activity_main
+mipmap ic_launcher
+mipmap ic_maskable
+raw web_app_manifest
+string assetStatements
+string gcm_defaultSenderId
+string google_api_key
+string google_app_id
+string google_crash_reporting_api_key
+string google_storage_bucket
+string project_id
+string shortcut_name_0
+string shortcut_name_1
+string shortcut_short_name_0
+string shortcut_short_name_1
+xml filepaths
+xml shortcuts

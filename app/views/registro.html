@@ -1,0 +1,90 @@
+    <div id="new-hacedor-welcome-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close-button">&times;</span>
+            <h2>¡Que buena decisión! 🙌</h2> 
+            <p>Sumarte a los obreros del Reino</p> 
+        </div>
+    </div>
+
+    <div id="pin-modal" class="modal" style="display: none;">
+        <div class="modal-content-pin">
+            <a href="#portal" class="modal-back-button" title="Volver">&#8249;</a>
+            <h2>Verificación</h2>
+            <p>Ingresa el PIN para continuar.</p>
+            <div class="form-group">
+                <input type="password" id="pin-input" name="pin" style="text-align: center; font-size: 1.5em; letter-spacing: 0.5em;">
+            </div>
+            <div class="button-group" style="justify-content: center;">
+                <button type="button" id="pin-submit-button" class="btn-submit" style="width: 100%;">Verificar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-view" class="view">
+        <header class="app-header">
+            <a href="#portal" class="nav-btn-back" title="Volver al Portal">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            <h2 id="header-title" class="section-title" style="flex-grow: 1; text-align: left;">Registro Unificado</h2>
+            <div style="width: 150px; text-align: right;">
+                <div class="progress-text"></div>
+                <div class="progress-bar"><div class="progress-bar-fill"></div></div>
+            </div>
+        </header>
+        <main class="app-main">
+            <div class="form-container">
+                <form id="unified-form" action="api/procesar_registro.php" method="POST"></form>
+            </div>
+        </main>
+    </div>
+    
+    <div id="confirm-911-modal" class="modal">
+        <div class="modal-content">
+            <div style="position: relative; margin-bottom: 20px; text-align: center;">
+                <h2 style="margin: 0; ">¿SEGURO ES UNA EMERGENCIA? 🤔</h2>
+            </div>
+            <p style="margin: 0; text-align: center;">Pulsa <span id="show-emergencies-btn" style="color: #007bff; cursor: pointer; font-weight: bold; text-decoration: underline;">aquí</span> para saber cuales son las emergencias.</p>
+            <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                <button type="button" id="confirm-911-yes" class="btn-submit" style="width: 45%; background-color: #28a745;">Sí</button>
+                <button type="button" id="confirm-911-no" class="btn-submit" style="width: 45%; background-color: #dc3545;">No</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="help-911-tooltip" style="display: none; position: fixed; background-color: #f9f9f9; border: 1px solid #ccc; border-radius: 8px; padding: 10px; z-index: 100000; width: 250px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <p style="margin-top: 0; font-weight: bold;">En las ultimas 96 horas:</p>
+        <ul style="list-style-type: disc; padding-left: 20px; margin: 0;">
+            <li>Hecho punible</li>
+            <li>Pensamientos de Suicidio.</li>
+            <li>Violencia Familiar Extrema.</li>
+            <li>Enfermedad Incurable.</li>
+            <li>Violación</li>
+            <li>Extorsión/Secuestro.</li>
+            <li>Pérdida de Vivienda.</li>
+            <li>Pérdida de un Familiar.</li>
+        </ul>
+    </div>
+    
+    <div id="toast"></div>
+
+    <div id="cedula-confirm-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close-button">&times;</span>
+            <h3>¿SEGURO QUE ES TU CÉDULA? 🤔</h3>
+            <p><strong id="confirmed-cedula-number"></strong></p>
+             <p style="margin: 0; text-align: center;">Si respondes que sí,<br>te registrarás como Hacedor.</p>
+            <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                <button type="button" id="confirm-cedula-yes" class="btn-submit" style="width: 45%; background-color: #28a745;">Si</button>
+                <button type="button" id="confirm-cedula-no" class="btn-submit" style="width: 45%; background-color: #dc3545;">No</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="success-view">
+        <h1 class="animate-pop-in" style="color: #0a2540; font-size: 2.5em; text-align: center;">¡HAY FIESTA EN LOS CIELOS!</h1>
+        <a id="backup-button" href="#" target="_blank" class="btn-submit" style="margin-top: 40px; max-width: 200px; background-color: #25D366; display: none; align-items: center; justify-content: center; gap: 10px; text-decoration: none;">
+            <img src="../assets/images/wicon.svg" alt="WhatsApp" style="width: 24px; height: 24px;">
+            Respaldar
+        </a>
+        <button type="button" id="restart-button" class="btn-submit" style="margin-top: 20px; max-width: 200px; background-color: #007bff; display: none;">Inicio</button>
+    </div>

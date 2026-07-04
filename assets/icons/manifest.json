@@ -1,0 +1,48 @@
+{
+    "name": "Red Álvarez",
+    "short_name": "Red Álvarez",
+    "theme_color": "#003764",
+    "background_color": "#003764",
+    "display": "standalone",
+    "orientation": "portrait",
+    "scope": "/",
+    "start_url": "/app/index.html",
+    "icons": [
+        {
+            "src": "/assets/images/logosv192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "/assets/images/logo.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Registrar Alma",
+            "short_name": "Registro",
+            "description": "Añadir un nuevo pez",
+            "url": "/registro/index.php",
+            "icons": [
+                {
+                    "src": "/assets/images/logosv192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Seguimiento de Almas",
+            "short_name": "Seguimiento",
+            "description": "Acceder a la herramienta de seguimiento",
+            "url": "/app/sv.html",
+            "icons": [
+                {
+                    "src": "/assets/images/logosv192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        }
+    ]
+}

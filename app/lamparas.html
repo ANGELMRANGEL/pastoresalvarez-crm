@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compartir Lámparas - Red Álvarez</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Jersey+10&family=Jersey+20&family=League+Spartan:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/toast.css">
+
+    <style>
+        :root {
+            --bg-base: #003764;
+            --accent-blue: #00d0f0;
+            --glass-bg: rgba(0, 55, 100, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-hover: rgba(255, 255, 255, 0.15);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --text-white: #ffffff;
+            --font-main: 'Inter', sans-serif;
+            --font-display: 'League Spartan', sans-serif;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--bg-base);
+            font-family: var(--font-main);
+            color: var(--text-white);
+            height: 100%;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- BACKGROUND ANIMADO --- */
+        .animated-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: var(--bg-base); overflow: hidden;
+        }
+        .blob {
+            position: absolute; filter: blur(120px); opacity: 0.3;
+            animation: float 25s infinite ease-in-out alternate; border-radius: 50%;
+        }
+        .blob-1 { top: -20%; left: -10%; width: 60vw; height: 60vw; background: #005a9c; }
+        .blob-2 { bottom: -10%; right: -5%; width: 50vw; height: 50vw; background: #001f3f; animation-delay: -5s; }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 10%) scale(1.05); }
+        }
+
+        /* --- BANNER --- */
+        .slider-wrapper {
+            width: 100%; display: flex; justify-content: center;
+            position: fixed; top: 15px; left: 0; z-index: 100;
+        }
+        #main-banner {
+            width: 90%; max-width: 420px; height: 150px; position: relative;
+            overflow: hidden; border-radius: 20px; box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+        }
+        #main-banner img { width: 100%; height: 100%; object-fit: cover; background: #000; }
+        .slide-content {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 20px; text-align: left;
+        }
+        #main-banner h3 {
+            margin: 0; font-size: 2.2rem; color: var(--accent-blue);
+            text-transform: uppercase; font-family: var(--font-display);
+            line-height: 1; letter-spacing: -0.5px;
+        }
+
+        /* --- CONTENEDOR --- */
+        #content-container {
+            padding: 185px 20px 100px 20px;
+            max-width: 420px; margin: 0 auto;
+            position: relative; z-index: 10;
+        }
+
+        /* --- BOTONES EXACTOS DE INDEX.HTML (.nav-button) --- */
+        .button-grid {
+            width: 100%; display: flex; flex-direction: column; gap: 12px;
+        }
+
+        .nav-button {
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            min-height: 85px;
+            border-radius: 20px;
+            text-align: left;
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            box-sizing: border-box;
+            gap: 20px;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efecto destello (shine) */
+        .nav-button::after {
+            content: '';
+            position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-25deg); transition: all 0.6s ease;
+        }
+
+        .nav-button:hover::after { left: 200%; }
+
+        .nav-button:hover {
+            background: var(--glass-hover);
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 208, 240, 0.3);
+            color: var(--accent-blue);
+        }
+
+        .nav-button i {
+            font-size: 1.6rem; width: 30px; text-align: center; opacity: 0.9;
+            transition: all 0.4s ease;
+        }
+
+        .nav-button:hover i { transform: scale(1.1); color: var(--accent-blue); }
+
+        .btn-content {
+            display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+        }
+
+        .btn-title {
+            font-size: 0.95rem; font-weight: 800; color: var(--accent-blue);
+            text-transform: uppercase; letter-spacing: 1px; line-height: 1.2;
+        }
+
+        .btn-subtitle {
+            font-size: 0.85rem; font-weight: 300; color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.5px; transition: color 0.4s ease;
+        }
+
+        .nav-button:hover .btn-subtitle { color: white; }
+
+        .btn-volver {
+            position: absolute; top: 10px; left: 15px; color: white;
+            font-size: 3rem; text-decoration: none; z-index: 10;
+            transition: all 0.3s ease; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        .btn-volver:hover { transform: scale(1.1); color: var(--accent-blue); }
+
+        footer {
+            text-align: center;
+            font-family: 'Jersey 10', sans-serif;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 10;
+            letter-spacing: 1px;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="slider-wrapper">
+        <div id="main-banner">
+            <a href="../index.html" class="btn-volver">&#8249;</a>
+            <img src="/assets/images/banners/lamparas.jpg" alt="Compartir">
+            <div class="slide-content">
+                <h3>Compartir Enlaces</h3>
+            </div>
+        </div>
+    </div>
+
+    <div id="content-container">
+        <div class="button-grid">
+            
+            <button class="nav-button" onclick="copyLink('familias.html', 'Hogar Familiar')">
+                <i class="fas fa-home"></i>
+                <div class="btn-content">
+                    <span class="btn-title">Hogar Familiar</span>
+                    <span class="btn-subtitle">Copia el link para registrar casas</span>
+                </div>
+            </button>
+
+            <button class="nav-button" onclick="copyLink('mayordomos.html', 'Mayordomo')">
+                <i class="fas fa-user-shield"></i>
+                <div class="btn-content">
+                    <span class="btn-title">Ubicación Mayordomo</span>
+                    <span class="btn-subtitle">Copia el link para coordinadores</span>
+                </div>
+            </button>
+
+            <button class="nav-button" onclick="copyLink('congregacional.html', 'Lámpara Congregacional')">
+                <i class="fas fa-fire"></i>
+                <div class="btn-content">
+                    <span class="btn-title">Lámpara Congregacional</span>
+                    <span class="btn-subtitle">Copia el link para sedes</span>
+                </div>
+            </button>
+
+            <button class="nav-button" onclick="window.location.href='encender_lampara.php'" style="background: rgba(251, 133, 0, 0.15); border-color: rgba(251, 133, 0, 0.4);">
+                <i class="fas fa-lightbulb" style="color: var(--accent-gold);"></i>
+                <div class="btn-content">
+                    <span class="btn-title" style="color: var(--accent-gold);">Encendido Semanal</span>
+                    <span class="btn-subtitle">Registra el encendido semanal de tu lámpara</span>
+                </div>
+            </button>
+
+        </div>
+        
+        <footer>
+            <p>RED ALVAREZ BY AMWEB&copy;</p>
+        </footer>
+    </div>
+
+    <script src="scripts/toast.js"></script>
+    <script>
+        function copyLink(page, name) {
+            const baseUrl = window.location.origin + window.location.pathname.replace('lamparas.html', '');
+            const fullUrl = baseUrl + page;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullUrl).then(() => {
+                    showToast('¡Enlace Copiado!', `Link de ${name} listo para enviar.`, 'success');
+                });
+            } else {
+                const textArea = document.createElement("textarea");
+                textArea.value = fullUrl;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                showToast('¡Enlace Copiado!', `Link de ${name} listo para enviar.`, 'success');
+            }
+        }
+    </script>
+</body>
+</html>

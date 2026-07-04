@@ -1,0 +1,7 @@
+2026-04-09 03:08:12 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":40379796,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-04-09 03:11:51 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":40380080,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-04-14 12:15:51 | Tel: +584243565765 | Code: 200 | Resp: {"success":true,"data":{"msgId":41583461,"jid":"+584243565765","status":"in_progress"}} | Err: 
+2026-04-14 12:16:22 | Tel: +584243565765 | Code: 200 | Resp: {"success":true,"data":{"msgId":41583602,"jid":"+584243565765","status":"in_progress"}} | Err: 
+2026-04-14 12:16:45 | Tel: +584243565765 | Code: 200 | Resp: {"success":true,"data":{"msgId":41583667,"jid":"+584243565765","status":"in_progress"}} | Err: 
+2026-04-14 12:17:30 | Tel: +584243565765 | Code: 200 | Resp: {"success":true,"data":{"msgId":41583822,"jid":"+584243565765","status":"in_progress"}} | Err: 
+2026-04-14 12:17:58 | Tel: +584243565765 | Code: 200 | Resp: {"success":true,"data":{"msgId":41583916,"jid":"+584243565765","status":"in_progress"}} | Err: 

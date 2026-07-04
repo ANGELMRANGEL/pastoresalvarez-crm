@@ -1,0 +1,146 @@
+    /* 
+       DESIGN SYSTEM & GLOBAL VARIABLES 
+       Matching original apps signature colors
+    */
+    :root {
+        --primary-color: #003764;
+        --secondary-color: #00d0f0;
+        --background-portal: #003764;
+        --background-registro: #f4f7f6;
+        --text-white: #ffffff;
+        --text-dark: #333333;
+        --font-main: 'Inter', -apple-system, sans-serif;
+        --font-display: 'Jersey 10', sans-serif;
+        --font-display-20: 'Jersey 20', sans-serif;
+    }
+
+    /* BASE RESET */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html { 
+        background-color: var(--primary-color); 
+        height: 100%;
+    }
+
+    body {
+        font-family: var(--font-main);
+        color: var(--text-dark);
+        line-height: 1.6;
+        min-height: 100%;
+        overflow-x: hidden;
+        transition: background-color 0.3s ease;
+    }
+
+    /* VIEW-SPECIFIC BODY STYLES (Controlled by Router) */
+    body.view-portal {
+        background-color: var(--background-portal);
+        color: var(--text-white);
+    }
+    body.view-portal .nav-btn-back { display: none; } /* Hide back button on portal home */
+
+    body.view-registro {
+        background-color: var(--background-registro);
+    }
+
+    body.view-seguimiento {
+        background: linear-gradient(135deg, #003764 0%, #001d35 100%) fixed;
+    }
+
+    /* UNIFIED COMPONENTS */
+    .nav-btn-back {
+        background: transparent !important;
+        border: none !important;
+        font-size: 1.5rem !important;
+        color: #ffffff !important;
+        cursor: pointer;
+        padding: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+        text-decoration: none !important;
+        line-height: 1;
+        z-index: 10001;
+    }
+    .nav-btn-back:hover { opacity: 0.8; transform: scale(1.1); }
+
+    .btn-back-absolute {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+    }
+
+    /* SPLASH SCREEN */
+    #splash-screen {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-color: var(--primary-color);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        flex-direction: column;
+    }
+    #splash-screen.active { display: flex; }
+    #splash-screen img { width: 150px; height: auto; animation: pulse 2s infinite ease-in-out; }
+    #splash-screen .splash-text {
+        color: var(--text-white);
+        margin-top: 20px;
+        font-size: 1.2rem;
+        font-family: var(--font-display);
+    }
+
+    /* PORTAL UI */
+    .portal-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 40px;
+        text-align: center;
+    }
+    .portal-container h1 {
+        font-family: var(--font-display-20);
+        font-size: 2.5rem;
+        margin: 20px 0;
+        color: var(--text-white);
+    }
+    .portal-nav { width: 100%; max-width: 400px; }
+    .portal-nav a {
+        display: block;
+        background-color: rgba(255, 255, 255, 0.15);
+        color: var(--text-white);
+        padding: 25px;
+        margin: 15px 0;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .portal-nav a:hover {
+        background-color: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+    }
+
+    footer {
+        margin-top: 20px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.8rem;
+        font-family: var(--font-display);
+    }
+
+    /* SPA LAYOUT */
+    #app-viewport {
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    /* UTILS */
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.8; }
+        50% { transform: scale(1.05); opacity: 1; }
+        100% { transform: scale(1); opacity: 0.8; }
+    }

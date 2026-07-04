@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sin Conexión - Sistema Vida</title>
+    <link rel="stylesheet" href="/app/styles.css">
+    <style>
+        .error-code {
+            font-size: 3rem;
+            color: var(--error-color);
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+    .login-container p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 0.85em;
+}
+    </style>
+</head>
+<body class="login-wrapper">
+    <div class="container login-container">
+        <img src="/assets/images/wifi.png" alt="Sin Conexión" style="width: 45px; height: auto; margin-bottom: 10px;">
+        <h1>SIN INTERNET</h1>
+        <p>Revisa tu conexión e intenta de nuevo.</p>
+        <a href="javascript:window.location.reload()" class="btn-login">Reintentar</a>
+    </div>
+</body>
+</html>

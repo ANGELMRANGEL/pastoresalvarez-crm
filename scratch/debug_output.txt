@@ -1,0 +1,8 @@
+
+Warning: Undefined array key "REQUEST_URI" in /Volumes/MacMiniDock/Webs/pastoresalvarez.com/includes/auth_check.php on line 7
+
+EXCEPTION: Connection refused
+#0 /Volumes/MacMiniDock/Webs/pastoresalvarez.com/includes/db_connection.php(42): mysqli->real_connect('127.0.0.1', 'xmylirlopk_sv', Object(SensitiveParameterValue), 'xmylirlopk_sv')
+#1 /Volumes/MacMiniDock/Webs/pastoresalvarez.com/desktop/generar_ofrendas_excel.php(3): require_once('/Volumes/MacMin...')
+#2 /Volumes/MacMiniDock/Webs/pastoresalvarez.com/scratch/scratch_debug_download.php(21): include('/Volumes/MacMin...')
+#3 {main}

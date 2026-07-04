@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "961063760751",
+    "project_id": "pastoresalvarez",
+    "storage_bucket": "pastoresalvarez.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:961063760751:android:9a266696d882c0f9e92e9a",
+        "android_client_info": {
+          "package_name": "com.pastoresalvarez.twa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZJcsRJ5uyqTngoxuh1oN2Da8Auxd4vLI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

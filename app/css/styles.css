@@ -1,0 +1,883 @@
+/* --- Variables y Estilos Base --- */
+:root {
+    --primary-color: #003764;
+    --secondary-color: #007bff;
+    --background-color: #f4f7f6;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --text-light: #6c757d;
+    --border-color: #e9ecef;
+    --error-color: #dc3545;
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* Nuevos colores para el calendario */
+    --calendar-accent-color: #007bff;
+    --calendar-date-bg-light: #e0f2f7;
+    --calendar-date-text-dark: #0056b3;
+    --calendar-border-accent: #007bff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html { background-color: var(--primary-color); } /* Fondo base azul para evitar parpadeos blancos en iOS */
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.view {
+    display: none;
+}
+.view.active {
+    display: block;
+}
+
+/* --- Vista de Login --- */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 20px;
+    background-color: var(--primary-color);
+    color: white;
+    transform: translate(0px, -5%);
+}
+
+.login-container .logo {
+    margin-bottom: 0px;
+    scale: 0.65;
+}
+
+.login-container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.login-container p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 0.85em;
+}
+
+#login-form {
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 5px;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+input,
+.btn-login {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+input {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    width: 100%;
+    outline: none;
+}
+
+.btn-login {
+    background-color: #00ddffdb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 15px;
+}
+
+.btn-login:hover {
+    background-color: #01aac4db;
+}
+
+.error-message {
+    color: var(--error-color);
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-save {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 0px;
+    width: 100%;
+}
+
+.btn-save:hover {
+    background-color: #081c2e;
+}
+
+.btn-911 {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 38px;
+    padding: 8px 8px;
+    font-size: 0.6em;
+    font-weight: bold;
+    cursor: default;
+    opacity: 1;
+    margin-left: auto;
+    pointer-events: none;
+    height: 28px;
+    width: auto;
+}
+
+/* --- Vista de Datos --- */
+.app-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(56px + env(safe-area-inset-top)); /* Altura dinámica */
+    padding-top: calc(15px + env(safe-area-inset-top)); /* Empujar contenido abajo */
+    z-index: 20;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.user-info {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-left: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.btn-logout {
+    background-color: transparent;
+    color: #00ddffdb;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    outline: none;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    font-weight: bold;
+    margin-top: 3px;
+    padding-left: 4px;
+}
+
+.btn-logout:hover {
+    background-color: #0056b3;
+}
+
+.app-main {
+    padding-top: calc(76px + env(safe-area-inset-top)); /* Ajustar el contenido con más espacio */
+    padding-bottom: 60px;
+    background-color: var(--background-color);
+    min-height: calc(100vh);
+}
+
+.section-title {
+    padding: 10px 20px 5px 20px;
+    font-size: 1.3rem;
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.person-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 7px 15px 0px 15px;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.person-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-background);
+    padding: 7px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.1s 
+ease-in-out;
+    padding-bottom: 14px;
+    padding-top: 14px;
+}
+
+.person-card:hover {
+    transform: scale(1.01);
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #ccc;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 11px;
+    min-width: 48px;
+}
+
+.card-info .name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    margin-bottom: 3px;
+}
+
+.card-info .status {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+/* --- Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    z-index: 40;
+}
+
+.modal-overlay.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    width: 100%;
+    max-width: 550px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    padding: 20px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-out;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.15);
+}
+
+.modal-overlay.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #dd0000;
+    cursor: pointer;
+}
+
+.modal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.avatar-large {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.detail-item {
+    font-size: 1rem;
+}
+
+.detail-item strong {
+    color: var(--text-light);
+    display: block;
+}
+
+/* Estilos de la nueva sección de contacto */
+.phone-details {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Controla la distancia entre el número y los botones */
+    width: 100%;
+}
+
+.phone-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.phone-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.phone-actions a {
+    text-decoration: none;
+    transition: transform 0.2s ease-in-out;
+}
+
+.phone-actions a:hover {
+    transform: scale(1.1);
+}
+
+.phone-actions img {
+    width: 28px;
+    height: 28px;
+}
+
+/* --- Footer de Navegación --- */
+.app-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #003764;
+    display: flex;
+    justify-content: space-around;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    z-index: 20;
+    height: 0px;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transition: height 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s linear, visibility 0.2s linear, padding 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-footer.active-footer {
+    height: 70px;
+    padding: 5px 0;
+    opacity: 1;
+    visibility: visible;
+}
+
+.app-footer .footer-btn {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+    outline: none;
+}
+
+.app-footer .footer-btn.active {
+    color: #00ddffdb;
+}
+
+.app-footer .footer-btn svg {
+    height: 24px;
+    width: 24px;
+    margin-bottom: 3px;
+    fill: currentColor;
+}
+
+/* --- Loader --- */
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--secondary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 30px auto;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Estilos para la lista de eventos del calendario --- */
+.upcoming-events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+}
+
+.event-card {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 15px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 15px;
+    transition: transform 0.2s ease-in-out;
+    border: 2px solid var(--primary-color);
+}
+
+.event-card:hover {
+    transform: translateY(-3px);
+}
+
+.event-date-box {
+    background-color: var(--primary-color);
+    color: #00b9ff;
+        border: 3px solid #00b9ff;
+    border-radius: 8px;
+    padding: 16px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.event-date-box .event-day {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.event-date-box .event-month-year {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.event-date-box .event-time {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.event-content {
+    flex-grow: 1;
+}
+
+.event-content .event-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.event-content .event-details {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+.event-card .event-details p {
+    margin: 0;
+}
+
+/* Estilos para el mensaje de "No hay eventos prximos" */
+.no-data-message {
+    text-align: center;
+    color: var(--text-light);
+    padding: 20px;
+    font-size: 1rem;
+}
+
+/* Estilos para el mensaje de "Cargando eventos..." */
+.loading-message {
+    text-align: center;
+    color: var(--text-light);
+    padding: 20px;
+    font-size: 1rem;
+}
+
+/* Splash Screen */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #003764;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+#splash-screen.active {
+    display: flex;
+}
+
+#splash-screen img {
+    width: 150px;
+    height: 150px;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+#login-view {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Colored Dots Logic */
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+.dot-blue { background-color: #007bff; }
+.dot-red { background-color: #dc3545; }
+.dot-orange { background-color: #fd7e14; }
+.dot-yellow { background-color: #ffc107; }
+.dot-green { background-color: #28a745; }
+
+.status-select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    background-color: #fff;
+}
+
+/* Ensure confirm modals are on top */
+#status-confirm-modal,
+#emergency-confirm-modal,
+#contact-confirm-modal,
+#notification-confirm-modal {
+    z-index: 50;
+}
+
+/* Toast Notifications */
+#toast-container {
+    position: fixed;
+    bottom: 90px;
+    left: 0;
+    width: 100%;
+    z-index: 99999;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast-message, .toast-notification {
+    position: relative; /* Para que el transform de abajo funcione sobre su centro */
+    background-color: rgba(0, 55, 100, 0.95);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateY(20px) scale(0.8);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    width: auto;
+    max-width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    pointer-events: auto;
+}
+
+.toast-message.show, .toast-notification.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.toast-content {
+    flex-grow: 1;
+    line-height: 1.4;
+}
+
+/* Confirmation Modal Buttons */
+.modal-actions {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-confirm-yes,
+.btn-confirm-no {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    flex-grow: 1;
+}
+
+.btn-confirm-yes {
+    background-color: #28a745; /* Green for success */
+    color: white;
+}
+
+.btn-confirm-yes:hover {
+    background-color: #218838;
+    transform: translateY(-1px);
+}
+
+.btn-confirm-no {
+    background-color: #dc3545; /* Red for danger */
+    color: white;
+}
+
+.btn-confirm-no:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+/* Estilos para el modo Window Controls Overlay */
+:root {
+    --titlebar-area-height: env(titlebar-area-height, 30px);
+}
+
+@media (display-mode: window-controls-overlay) {
+  /* Asegura que el contenido principal no quede debajo de los controles de la ventana */
+  body {
+    padding-top: var(--titlebar-area-height);
+  }
+
+  /* Opcional: Si tienes una cabecera, puedes hacerla arrastrable */
+  .app-header {
+    /* Ocupa el espacio de la barra de título y se vuelve arrastrable */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--titlebar-area-height);
+    -webkit-app-region: drag;
+    app-region: drag;
+  }
+}
+
+/* Styles for the back button */
+.back-button {
+    background-color: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    outline: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    font-weight: bold;
+    text-decoration: none; /* Ensure it looks like a button, not a link */
+    margin-right: auto; /* Pushes other elements to the right */
+}
+
+.back-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+/* 1. Estilos generales para el ��cono del footer */
+.footer-btn {
+    /* ... otros estilos ... */
+    display: flex; /* Asegura que el ��cono y el texto se centren */
+    flex-direction: column;
+    align-items: center;
+    position: relative; /* Necesario si el icono fuera un pseudo-elemento */
+    margin-bottom:3px;
+    gap: 5px;
+}
+.etiqueta-negrita {
+  font-weight: bold;
+  color: #6c757d;
+}
+.modal-name-container {
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+}
+/* Animaciones de Entrada */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-card {
+    opacity: 0;
+    animation: fadeInUp 0.25s ease-out forwards;
+}
+
+/* Elementos de la Lista de Notificaciones - Estilo Minimalista Corporativo */
+.notification-item.home-btn-look {
+    display: flex;
+    flex-direction: row; /* Cambiado a row para el icono lateral */
+    align-items: flex-start;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #f2f2f2;
+    gap: 15px;
+    transition: background 0.2s ease;
+    cursor: pointer;
+    width: 100%;
+}
+
+.nt-icon-side {
+    flex-shrink: 0;
+    width: 24px; /* Un poco mas que el icono para padding */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 2px;
+}
+
+.notification-item.home-btn-look:active {
+    background: #fafafa;
+}
+
+.notification-item.unread {
+    background: #ffffff;
+}
+
+/* Indicador de no leído eliminado por completo */
+.notification-item.unread .nt-title::before {
+    display: none;
+}
+
+.nt-main-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.nt-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 2px;
+}
+
+.nt-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--secondary-color); /* Azul claro */
+}
+
+.nt-date {
+    font-size: 0.72rem;
+    color: #aaaaaa; /* Gris muy suave */
+    font-weight: 400;
+}
+
+.nt-body {
+    font-size: 0.88rem;
+    color: #444444; /* Gris oscuro corporativo */
+    line-height: 1.4;
+}
+
+.notifications-list {
+    background: #ffffff;
+    min-height: 100%;
+}
+
+.badge-911-tree {
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: bold;
+    margin-left: 8px;
+    flex-shrink: 0;
+    line-height: 1;
+    border: 1px solid white;
+    box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.15);
+}

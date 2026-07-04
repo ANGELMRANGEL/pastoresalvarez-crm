@@ -1,0 +1,167 @@
+# ==============================================================================
+# INICIO DE ARCHIVO .HTACCESS PROFESIONAL
+# ==============================================================================
+#
+# CUIDADO: Este es un archivo de configuración del servidor. Un error aquí
+# puede hacer que tu sitio web deje de funcionar.
+# Siempre haz una copia de seguridad antes de hacer cambios.
+#
+# ==============================================================================
+
+## AJUSTES GENERALES DEL SERVIDOR
+# ------------------------------------------------------------------------------
+
+# Desactiva la firma del servidor para no revelar la versión de Apache.
+ServerSignature Off
+
+# Evita que los usuarios puedan ver el listado de archivos en directorios vacíos.
+Options -Indexes
+
+# Establece el charset por defecto a UTF-8.
+AddDefaultCharset UTF-8
+
+# ==============================================================================
+# REGLAS DE REESCRITURA Y REDIRECCIÓN (SEO Y USABILIDAD)
+# Se necesita el módulo mod_rewrite de Apache activado.
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+
+    # Activa el motor de reescritura de URLs.
+    RewriteEngine On
+
+    # --- Forzar HTTPS (SSL) ---
+    # Redirige todo el tráfico de HTTP a HTTPS para mayor seguridad y SEO.
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # --- Forzar WWW o no-WWW (Elige UNA de las dos opciones) ---
+    # La consistencia en el dominio es crucial para el SEO.
+
+    # OPCIÓN 1: Forzar el uso de 'www' (ej. midominio.com -> www.midominio.com)
+    # DESCOMENTA las siguientes dos líneas si prefieres esta opción.
+    # RewriteCond %{HTTP_HOST} !^www\. [NC]
+    # RewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # OPCIÓN 2: Forzar el NO uso de 'www' (ej. www.midominio.com -> midominio.com)
+    # DESCOMENTA las siguientes dos líneas si prefieres esta opción (es la más común hoy en día).
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^(.*)$ https://%1%{REQUEST_URI} [L,R=301]
+
+    # --- Eliminar la extensión .php y .html de las URLs ---
+    # Para URLs más limpias (ej. /contacto.php -> /contacto, /app/seguimiento.html -> /app/seguimiento)
+    
+    # Redirige externamente a los usuarios que acceden con .php o .html
+    RewriteCond %{REQUEST_METHOD} !POST
+    RewriteCond %{REQUEST_URI} !^/ [NC]
+    RewriteCond %{REQUEST_URI} !^/api/ [NC]
+    RewriteCond %{REQUEST_URI} !^/app/api/ [NC]
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.(php|html) [NC]
+    RewriteRule ^ %1 [R=301,L]
+    
+    # Reescribe internamente la URL para que el servidor encuentre el archivo .php o .html
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.*?)/?$ $1.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.*?)/?$ $1.html [L]
+
+</IfModule>
+
+# ==============================================================================
+# SEGURIDAD
+# ==============================================================================
+
+# --- Proteger archivos sensibles ---
+# Bloquea el acceso web a archivos críticos.
+<FilesMatch "\.(htaccess|htpasswd|ini|phps|fla|psd|log|sh)$">
+    Require all denied
+</FilesMatch>
+
+# --- Protección contra Hotlinking de imágenes ---
+# Evita que otros sitios web usen tus imágenes directamente, consumiendo tu ancho de banda.
+# Reemplaza 'midominio.com' con tu dominio real.
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_REFERER} !^$
+    RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?pastoresalvarez.com [NC]
+    RewriteRule \.(jpg|jpeg|png|gif|bmp)$ - [NC,F,L]
+</IfModule>
+
+# --- Proteger carpeta includes ---
+# Bloquea el acceso web directo a la carpeta de includes para seguridad.
+<IfModule mod_rewrite.c>
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# --- Encabezados de Seguridad ---
+# Ayudan a proteger contra ataques como Clickjacking y XSS.
+<IfModule mod_headers.c>
+    # Evita que tu sitio sea cargado en un <iframe> en otro sitio.
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Evita que el navegador "adivine" el tipo de contenido de un arcchivo.
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Controla qué información de referencia se envía al navegar a otros sitios.
+    Header set Referrer-Policy "no-referrer-when-downgrade"
+</IfModule>
+
+# ==============================================================================
+# RENDIMIENTO Y CACHÉ
+# ==============================================================================
+
+# --- Comprimir archivos con Gzip ---
+# Reduce el tamaño de los archivos de texto (HTML, CSS, JS) para una carga más rápida.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css text/javascript
+    AddOutputFilterByType DEFLATE application/xml application/xhtml+xml application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+</IfModule>
+
+# --- Caché del Navegador ---
+# Le dice al navegador del visitante que guarde copias de los archivos para no
+# tener que descargarlos cada vez que visita una página.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault                              "access plus 1 month"
+    ExpiresByType text/css                        "access plus 1 year"
+    ExpiresByType text/plain                      "access plus 1 month"
+    ExpiresByType text/html                       "access plus 0 seconds"
+    ExpiresByType application/javascript          "access plus 1 year"
+    ExpiresByType application/x-javascript      "access plus 1 year"
+    ExpiresByType application/x-shockwave-flash "access plus 1 month"
+    ExpiresByType image/x-icon                    "access plus 1 year"
+    ExpiresByType image/gif                       "access plus 1 month"
+    ExpiresByType image/jpeg                      "access plus 1 month"
+    ExpiresByType image/png                       "access plus 1 month"
+    ExpiresByType video/mp4                       "access plus 1 year"
+    ExpiresByType audio/mpeg                      "access plus 1 year"
+    ExpiresByType application/pdf                 "access plus 1 month"
+</IfModule>
+
+# ==============================================================================
+# MANEJO DE ERRORES
+# ==============================================================================
+
+# --- Páginas de error personalizadas ---
+# Muestra páginas amigables en lugar de los errores genéricos del servidor.
+# Asegúrate de que estos archivos existan en la raíz de tu sitio.
+ErrorDocument 400 /error/400.html
+ErrorDocument 401 /error/401.html
+ErrorDocument 403 /error/403.html
+ErrorDocument 404 /error/404.html
+ErrorDocument 405 /error/405.html
+ErrorDocument 415 /error/415.html
+ErrorDocument 429 /error/429.html
+ErrorDocument 500 /error/500.html
+ErrorDocument 502 /error/502.html
+ErrorDocument 503 /error/503.html
+ErrorDocument 504 /error/504.html
+
+# ==============================================================================
+# FIN DE ARCHIVO .HTACCESS
+# ==============================================================================

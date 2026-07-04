@@ -1,0 +1,38 @@
+/* Estilos específicos para la gestión de encuentros */
+
+/* Ancho del modal para tablas grandes */
+#gestionEncuentroModal .modal-content,
+.modal-content.modal-content--large {
+    max-width: 1200px !important;
+    width: 95% !important;
+}
+
+/* Colores de las filas de la tabla de encuentristas */
+.participante-row {
+    background-color: #e8f5e9 !important; /* Verde muy claro */
+    color: #343a40 !important; /* Gris oscuro para máxima legibilidad */
+}
+
+.candidato-row {
+    background-color: #f8f9fa !important; /* Gris claro */
+    color: #343a40 !important;
+    font-style: italic;
+}
+
+/* Celdas deshabilitadas dentro de las filas de candidatos */
+.candidato-row .cell-disabled {
+    background-color: #e9ecef !important;
+    cursor: not-allowed;
+    color: #999 !important;
+}
+
+/* Garantizar que el texto dentro de los modales sea oscuro sobre fondo claro */
+.modal-body, .modal-body td, .modal-body span, .modal-body p {
+    color: #333 !important;
+}
+
+/* Ajustes adicionales para la tabla dentro del modal */
+.modal-body .user-list-table th {
+    background-color: #003764 !important;
+    color: #ffffff !important;
+}

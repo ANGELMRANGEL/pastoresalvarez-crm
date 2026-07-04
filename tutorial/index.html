@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <script>
+        // Force clear cache and unregister old SW for v2.2 migration
+        if (localStorage.getItem('cache_cleared_v2.2') !== 'true') {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                    for (let registration of registrations) {
+                        registration.unregister();
+                    }
+                });
+            }
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    for (let name of names) {
+                        caches.delete(name);
+                    }
+                }).then(function() {
+                    localStorage.setItem('cache_cleared_v2.2', 'true');
+                    window.location.reload();
+                });
+            } else {
+                localStorage.setItem('cache_cleared_v2.2', 'true');
+                window.location.reload();
+            }
+        }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://pastoresalvarez.com">
+    <style>
+        /* CRITICAL CSS: Instant background to prevent white-screen flash */
+        html, body {
+            background-color: #003764 !important;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+
+    <!-- Control de caché optimizado: Garantiza carga fresca de la estructura -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Red Álvarez - Portal (Tutorial)</title>
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+
+    <!-- PWA / TWA Meta Tags -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="description" content="Tutorial Interactivo del Sistema">
+    <meta property="og:title" content="Red Álvarez App - Tutorial">
+    <meta property="og:description" content="Portal de Gestión y Ministerios">
+    <meta property="og:image" content="https://pastoresalvarez.com/assets/images/logosv512.png">
+    <meta property="og:type" content="website">
+    <link rel="apple-touch-icon" href="https://pastoresalvarez.com/assets/images/logosv192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#003764">
+
+    <!-- Fonts & Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Jersey+10&family=Jersey+20&family=League+Spartan:wght@400;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../app/css/toast.css">
+    <link rel="stylesheet" href="../app/css/portal.css?v=2.5">
+    
+    <!-- Tutorial Specific Stylesheet -->
+    <link rel="stylesheet" href="tutorial.css">
+
+    <style>
+        :root {
+            --bg-base: #003764;
+            --accent-blue: #00d0f0;
+            --font-main: 'Inter', -apple-system, sans-serif;
+            --font-display-20: 'Jersey 20', sans-serif;
+        }
+
+        body,
+        html {
+            font-family: var(--font-main);
+            color: #fff;
+        }
+
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #003764;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            transition: opacity 0.3s ease;
+        }
+
+        #splash-screen img {
+            width: 150px;
+            height: auto;
+            animation: pulse 1s ease-in-out;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        .app-header {
+            background-color: #003764;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .header-logo-container {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .menu-item-icon-right {
+        height: 24px !important;
+        width: auto !important;
+        margin-left: auto !important;
+        opacity: 1 !important;
+        filter: none !important;
+    }
+        .header-logo {
+            height: 24px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            margin-top: 4px;
+        }
+
+        .btn-icon-only {
+            background: transparent;
+            border: none;
+            padding-left: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+
+    <script>
+        // Immediate Menu Logic for Performance
+        window.toggleSideMenu = function (show) {
+            const sideMenu = document.getElementById('side-menu');
+            const overlay = document.getElementById('side-menu-overlay');
+            if (sideMenu && overlay) {
+                sideMenu.classList.toggle('show', show);
+                overlay.classList.toggle('show', show);
+            }
+        };
+    </script>
+</head>
+
+<body>
+    <!-- Pull to Refresh Indicator Global -->
+    <div id="ptr-loader">
+        <div class="ptr-circle">
+            <div class="ptr-spinner"></div>
+            <svg class="ptr-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M12 18V4"/></svg>
+        </div>
+    </div>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <img src="../assets/images/logo.png" alt="Logo">
+    </div>
+
+    <!-- Modal Actualización -->
+    <div id="update-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>ACTUALIZACIÓN</h2>
+            </div>
+            <div class="modal-body">
+                <p>Hay una nueva versión de Sistema de Vida.</p>
+                <button id="btn-update-app">ACTUALIZAR AHORA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Confirmación Caché -->
+    <div id="cache-confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>LIMPIEZA DE CACHÉ</h2>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas actualizar la plataforma? Se reiniciará la aplicación para cargar los datos más recientes.</p>
+                <button id="btn-confirm-cache" class="modal-btn-large">SÍ, ACTUALIZAR AHORA</button>
+                <button id="btn-cancel-cache" class="modal-btn-large outline">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ubicación Familias -->
+    <div id="familias-location-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>LÁMPARA FAMILIAR</h2>
+            </div>
+            <div class="modal-body">
+                <p>Para realizar el registro es necesario que te encuentres en la casa de la Lámpara.</p>
+                <button id="btn-estoy-en-casa" class="modal-btn-large">SÍ, ESTOY EN CASA</button>
+<button id="btn-no-estoy-en-casa" class="modal-btn-large outline" onclick="window.closeFullscreen(); window.location.href='/index.html'">
+    NO, NO ESTOY EN CASA
+</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Permiso Ubicación -->
+    <div id="location-permission-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>PERMISO REQUERIDO</h2>
+            </div>
+            <div class="modal-body">
+                <p>Recuerda autorizar en tu celular el acceso a la ubicación para validar el registro.</p>
+                <button id="btn-ok-location" class="modal-btn-large">ENTENDIDO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Atrás Global -->
+    <button id="btn-back-global" class="btn-volver" style="display: none;"
+        onclick="window.closeFullscreen()">&#8249;</button>
+
+    <!-- Admin Tools -->
+    <div id="admin-menu">
+        <a href="desktop/dashboard.php"><i class="fas fa-cog"></i></a>
+    </div>
+
+    <div id="main-portal" style="display: none; opacity: 0; transition: opacity 0.5s ease; height: 100%;">
+        <!-- Cabecera Superior -->
+        <header class="app-header">
+            <div class="header-controls">
+                <button id="portal-nav-btn" class="menu-toggle-btn" title="Navegación" onclick="toggleSideMenu(true)">
+                    <div id="nav-icon-container" style="font-size: 21px; color: white; margin-top: 3px;">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </button>
+
+                <div class="header-logo-container">
+                    <img src="../assets/images/logosidemenu.png" class="header-logo" alt="Vida">
+                </div>
+
+                <div class="header-right-actions">
+                    <button class="btn-manual-notify btn-icon-only" title="Notificaciones">
+                        <img id="notif-icon-header" src="/assets/images/notioff.png" style="height: 22px; width: auto;"
+                            alt="Notificaciones">
+                        <span class="notification-badge">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Menú Lateral -->
+        <div id="side-menu" class="side-menu">
+            <div class="side-menu-header">
+                <h3 id="menu-greeting">Vistas</h3>
+                <button id="menu-close-btn" onclick="toggleSideMenu(false)">&times;</button>
+            </div>
+            <nav id="side-menu-nav" class="side-menu-nav">
+                <!-- Dinámico desde portal.js?v=2.2 -->
+            </nav>
+            <div id="side-menu-fixed-options">
+                <!-- Opciones estáticas como Admin y Notificaciones inyectadas dinámicamente -->
+            </div>
+            <div class="side-menu-footer">
+                <div id="sw-version"
+                    style="font-family: var(--font-main); color: rgba(0, 0, 0, 0.4); font-size: 11px; padding: 10px 20px; text-align: left; font-weight: 400; display: flex; align-items: center; gap: 8px;">
+                    Red Álvarez v2.2
+                    <i class="fas fa-sync-alt cache-clear-btn" title="Forzar borrado de caché"
+                        onclick="forceClearCache()"></i>
+                </div>
+                <a href="/app/api/logout.php" id="menu-logout-btn" class="menu-item logout" style="display:none;">
+                    Cerrar Sesión
+                    <img src="../assets/images/salir-rojo.png" class="menu-item-icon-right" alt="Salir">
+                </a>
+            </div>
+        </div>
+    <div id="side-menu-overlay" class="side-menu-overlay" onclick="toggleSideMenu(false)"></div>
+
+    <!-- Fondo Animado -->
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Botón Flotante WA -->
+    <a href="https://wa.me/584223006892" class="float-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Banner Persistente -->
+    <div class="slider-wrapper">
+        <div class="slider-container">
+            <div class="slider" id="mainSlider">
+                <!-- Banners dinámicos (portal.js?v=2.2) -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista: Inicio -->
+    <div id="view-home" class="view active">
+        <div class="main-container">
+
+
+            <div class="button-grid" id="main-buttons-container">
+                <!-- Botones Estáticos de Respaldo para TWA -->
+                <button class="nav-button" onclick="initFamiliasRegistration()">
+                    <i class="fas fa-home"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Lámparas Familiares</span>
+                        <span class="btn-subtitle">Volviendo a la mesa</span>
+                    </div>
+                </button>
+                <a href="/app/encender_lampara.php" class="nav-button">
+                    <i class="fas fa-fire"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Encendido Semanal</span>
+                        <span class="btn-subtitle">Enciende tu lámpara cada semana</span>
+                    </div>
+                </a>
+                <a href="/app/registro/index.php" class="nav-button">
+                    <i class="fas fa-file-alt"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Registro Alcance</span>
+                        <span class="btn-subtitle">Gánate un alma para Cristo</span>
+                    </div>
+                </a>
+                <a href="app/ofrendas/" class="nav-button">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Diezmos y Ofrendas</span>
+                        <span class="btn-subtitle">Queremos orar por tu semilla</span>
+                    </div>
+                </a>
+                <a href="https://escueladondivino.com/index.html" target="_blank" class="nav-button">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Escuela</span>
+                        <span class="btn-subtitle">Pagos, Consultas y Soporte</span>
+                    </div>
+                </a>
+                <a href="https://plataformasion.org/discipulos.php" target="_blank" class="nav-button">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Plataforma Sion</span>
+                        <span class="btn-subtitle">Registrate aquí</span>
+                    </div>
+                </a>
+                <a href="https://youtube.com/@dondivinointernacional" target="_blank" class="nav-button">
+                    <i class="fab fa-youtube"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Predicas Online</span>
+                        <span class="btn-subtitle">Accesa a nuestro canal</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <footer>
+            <p>RED ALVAREZ BY AMWEB&copy;</p>
+        </footer>
+    </div>
+
+    <!-- Vista: Acceso Obreros -->
+    <div id="view-acceso" class="view">
+        <div class="content-wrapper">
+            <h1 class="view-title">ACCESO OBREROS</h1>
+            <div class="internal-menu">
+                <button class="nav-button" onclick="goTo('view-app-modules')">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">App Móvil</span>
+                        <span class="btn-subtitle">Registro y Seguimiento</span>
+                    </div>
+                </button>
+                <a href="login.php" class="nav-button" style="margin-top:20px;">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Admin</span>
+                        <span class="btn-subtitle">Módulo Administrativo</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista: App Modules (Sub-vista de Acceso Obreros) -->
+    <div id="view-app-modules" class="view">
+        <div class="content-wrapper">
+            <h1 class="view-title">APP MÓVIL</h1>
+            <div class="internal-menu">
+                <a href="/app/registro/" class="nav-button">
+                    <i class="fas fa-users"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Registro Único</span>
+                        <span class="btn-subtitle"></span>
+                    </div>
+                </a>
+                <a href="/app/seguimiento.php" class="nav-button">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Seguimiento</span>
+                        <span class="btn-subtitle">Gestión Pastoral Directa</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista: Lámparas Congregacionales -->
+    <div id="view-lamparas-cong" class="view">
+        <div class="content-wrapper">
+            <h1 class="view-title">LÁMPARAS</h1>
+            <div class="internal-menu" id="lamparas-container">
+                <!-- Dinámico desde portal.js?v=5.8 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista: Escuela -->
+    <div id="view-escuela" class="view">
+        <div class="content-wrapper">
+            <h1 class="view-title">ESCUELA</h1>
+            <div class="internal-menu">
+                <button class="nav-button" onclick="goTo('view-escuela-horarios')">
+                    <i class="fas fa-clock"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Horarios</span>
+                        <span class="btn-subtitle">Consulta de Clases</span>
+                    </div>
+                </button>
+                <a href="#" id="link-pagos" target="_blank" class="nav-button">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Pagos Escuela</span>
+                        <span class="btn-subtitle">Registro de Semillas</span>
+                    </div>
+                </a>
+                <a href="#" id="link-materias" target="_blank" class="nav-button">
+                    <i class="fas fa-book"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">MATERIAS APROBADAS</span>
+                        <span class="btn-subtitle">Verifica con tu cedula tus aprobaciones</span>
+                    </div>
+                </a>
+                <a href="#" id="link-apelaciones" target="_blank" class="nav-button">
+                    <i class="fas fa-gavel"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">Apelación de Materias</span>
+                        <span class="btn-subtitle">Solicitudes Especiales</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista: Horarios Escuela -->
+    <div id="view-escuela-horarios" class="view">
+        <div class="content-wrapper">
+            <h1 class="view-title">HORARIOS</h1>
+            <div class="internal-menu">
+                <button class="nav-button" id="btn-esc-hor1">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div class="btn-content">
+                        <span class="btn-title">DOMINGOS</span>
+                        <span class="btn-subtitle">9 AM</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista PANTALLA COMPLETA (BÁSICA) -->
+    <div id="view-fullscreen" class="view">
+        <div class="fullscreen-content" id="fs-bg">
+            <div class="fs-text-container">
+                <span class="fs-label" id="fs-label">LÁMPARA</span>
+                <h2 class="fs-title" id="fs-title">TÍTULO</h2>
+                <p class="fs-subtitle" id="fs-subtitle">Subtítulo</p>
+
+                <div class="fs-info-box" id="fs-info-box">
+                    <div class="fs-info-item"><strong>Día y Hora</strong> <span id="fs-dia-hora"></span></div>
+                    <div class="fs-info-item"><strong>Nombre Mentor</strong> <span id="fs-mentor-nombre"></span>
+                    </div>
+                    <div class="fs-info-item"><strong>Teléfono Mentor</strong> <span id="fs-mentor-telefono"></span>
+                    </div>
+                </div>
+
+                <button class="btn-llegar" id="fs-btn-maps"><i class="fas fa-map-marked-alt"></i> CÓMO
+                    LLEGAR</button>
+            </div>
+        </div>
+    </div> <!-- End Main Portal -->
+
+    <!-- Tutorial Controller JS (Debe cargarse antes que portal.js para interceptar endpoints y assets) -->
+    <script src="tutorial.js"></script>
+
+    <!-- Lógica PWA y Componentes -->
+    <script src="../app/scripts/modules/notifications.js?v=2.5"></script>
+    <script src="../app/scripts/modules/utils.js?v=2.5"></script>
+    <script src="../app/scripts/toast.js?v=2.5"></script>
+    <script src="../app/scripts/portal.js?v=2.5"></script>
+
+</body>
+
+</html>

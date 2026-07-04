@@ -1,0 +1,61 @@
+apply plugin: 'com.android.application'
+apply plugin: 'com.google.gms.google-services'
+
+android {
+    namespace 'com.pastoresalvarez.twa'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.pastoresalvarez.twa"
+        minSdk 24
+        targetSdk 35
+        versionCode 15
+        versionName "1.7.9"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        release {
+            // Leer contraseñas de local.properties
+            Properties properties = new Properties()
+            if (project.rootProject.file('local.properties').exists()) {
+                properties.load(project.rootProject.file('local.properties').newDataInputStream())
+            }
+            
+            storeFile file('android.keystore')
+            storePassword properties.getProperty('RELEASE_STORE_PASSWORD', "")
+            keyAlias "redalvarez"
+            keyPassword properties.getProperty('RELEASE_KEY_PASSWORD', "")
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+    implementation 'com.google.firebase:firebase-messaging:24.1.0'
+    
+    // Para persistencia de cookies y WebView mejorado
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'androidx.biometric:biometric:1.2.0-alpha05'
+}

@@ -1,0 +1,73 @@
+{
+    "name": "Red Álvarez",
+    "id": "/",
+    "short_name": "Red Álvarez",
+    "theme_color": "#003764",
+    "background_color": "#003764",
+    "description": "Sistema de gestión y seguimiento para la Red Pastores Álvarez. Herramienta diseñada para el trabajo de campo y administración eclesiástica.",
+    "display": "standalone",
+    "orientation": "portrait",
+    "scope": "/",
+    "start_url": "/",
+    "launch_handler": {
+        "client_mode": "focus-existing"
+    },
+    "prefer_related_applications": true,
+    "related_applications": [
+        {
+            "platform": "play",
+            "url": "https://play.google.com/store/apps/details?id=com.pastoresalvarez.twa",
+            "id": "com.pastoresalvarez.twa"
+        }
+    ],
+    "icons": [
+        {
+            "src": "/assets/images/solid_splash.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "any"
+        },
+        {
+            "src": "/assets/images/logosv192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "/assets/images/logo.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        },
+        {
+            "src": "/assets/images/logomaskeable.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Registrar Alma",
+            "short_name": "Registro",
+            "description": "Añadir un nuevo prospecto",
+            "url": "/app/registro/index.php",
+            "icons": [
+                {
+                    "src": "/assets/images/logosv192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Seguimiento de Almas",
+            "short_name": "Seguimiento",
+            "description": "Acceder a la herramienta de seguimiento",
+            "url": "/app/seguimiento.php",
+            "icons": [
+                {
+                    "src": "/assets/images/logosv192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,469 @@
+/* Estilos generales de la tabla y filtros */
+
+
+.column-toggle-container {
+    margin:0px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.status-filter-group {
+    display: inline-flex;
+    gap: 5px;
+    margin-left: 0px;
+    padding: 5px 0px;
+    border-left: 2px solid #e9ecef;
+}
+
+.status-filter-group input[type="checkbox"]:checked {
+    accent-color: #dc3545;
+}
+
+.status-filter-group label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.7em;
+    font-weight: 500;
+    color: var(--color-texto);
+    margin-bottom: 0px;
+}
+
+.cell-saved.cell-saved:not(.cell-saving) {
+    background-color: #d1e7ff;
+    transition: background-color 1s ease-out;
+}
+
+table.excel-style thead th.sortable {
+    cursor: pointer;
+    position: relative;
+    padding-right: 25px;
+    background-color: #003764;
+    color: #f8f9fa;
+}
+
+#toggleFilterBtn.active,
+#toggleColumnFiltersBtn.active { /* Added #toggleColumnFiltersBtn.active */
+    background-color: #28a745; /* Verde para indicar que est�� activo */
+    color: white;
+}
+
+/* �9�5 ESTILOS DEL LOADER (MODIFICADO PARA NO CUBRIR EL SIDEBAR) */
+.content-area {
+    position: relative; /* Clave para contener el loader */
+}
+
+.full-page-loader {
+    position: absolute; /* Posicionado dentro de .content-area */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(244, 247, 246, 1); /* Color de fondo semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999; /* Suficientemente alto para cubrir el contenido */
+    backdrop-filter: blur(2px); /* Efecto de desenfoque opcional */
+}
+
+.loader-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.loader-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #003764;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loader-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.loader-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1);
+    }
+}
+
+.content-area {
+    padding: 0px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-toggle {
+    background-color: #f1f1f1;
+    color: black;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content label {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content label:hover {
+    background-color: #f1f1f1;
+}
+/* --- Contenedor de Checkboxes para Columnas --- */
+.column-toggle-container {
+    display: flex;
+    align-items: center;
+    align-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 0.5em;
+    padding: 0px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.column-toggle-container label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.7em;
+    font-weight: 500;
+}
+
+.status-filter-group {
+    display: flex;
+    gap: 2px;
+    margin-left: 15px;
+    padding-left: 15px;
+    border-left: 2px solid #e9ecef;
+    flex-direction: column;
+}
+
+.status-filter-group input[type="checkbox"]:checked {
+    accent-color: #dc3545;
+}
+
+/* --- Estilos para Tablas tipo Excel --- */
+/* MODIFICADO */
+.table-container {
+    overflow: auto;
+    border-top: 1px solid rgb(204 204 204);
+    flex-grow: 1;  /* Le dice al contenedor que "crezca" y ocupe el espacio disponible */
+    min-height: 0; /* Buena pr��ctica para evitar desbordamientos en contenedores flexibles */
+}
+
+table.excel-style {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8em;
+    table-layout: auto;
+}
+
+table.excel-style thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+table.excel-style th,
+table.excel-style td {
+    border: 1px solid #ccc;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+table.excel-style td {
+    color: var(--color-texto, #343a40);
+}
+
+table.excel-style thead th {
+    background-color: #003764!important;
+    color: var(--color-blanco);
+    font-weight: 600;
+}
+
+table.excel-style:not(.table-is-editing) tbody tr:hover {
+    background-color: #ccd6e2;
+    color: var(--color-primario);
+}
+
+table.excel-style td.cell-selected {
+    outline: 2px solid #85b0e2;
+    outline-offset: -2px;
+    z-index: 2;
+}
+
+table.excel-style td.cell-editing,
+table.excel-style td.cell-editing:hover {
+    outline: 2px solid #0075ff;
+    position: relative;
+}
+
+.cell-saving { background-color: #fff9c4 !important; transition: background-color 0.2s; }
+.cell-saved { background-color: #c8e6c9 !important; transition: background-color 0.2s; }
+.cell-error { background-color: #ffcdd2 !important; transition: background-color 0.2s; }
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+table.excel-style td.cell-editing[data-type="select"] {
+    padding: 0;
+}
+
+/* --- Custom Dropdown (para celdas editables) --- */
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    font-size: 1em;
+}
+
+.custom-dropdown-trigger {
+    width: 100%;
+    height: 100%;
+    padding: 8px 10px;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.custom-dropdown-trigger::after {
+    display: none;
+}
+
+.custom-dropdown-options {
+    position: absolute;
+    top: 0%;
+    left: 0;
+    width: max-content;
+    min-width: 100%;
+    background-color: #d4e1ef;
+    border: 1px solid var(--color-borde);
+    border-radius: 0px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 1001;
+    max-height: 250px;
+    overflow-y: auto;
+    display: none;
+}
+
+.custom-dropdown-options {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    margin-top: 2px;
+}
+
+.custom-dropdown-options.open {
+    display: block;
+    border-radius: 4px;
+}
+
+.custom-dropdown-option {
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: #003764;
+}
+
+.custom-dropdown-option:hover {
+    background-color: #85b0e2;
+    color: var(--color-primario);
+}
+
+.custom-dropdown-option.selected {
+    background-color: #2665ae;
+    color: var(--color-blanco);
+}
+
+/* --- Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--color-blanco);
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    width: 86%;
+    max-width: 292px;
+    text-align: center;
+}
+
+.modal-content p {
+    color:#0056b3;
+    font-weight: 600;
+}
+
+.modal-content h3 {
+    text-align: center;
+    font-weight: 800;
+}
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.modal-buttons .btn-cancel {
+    background-color: #6c757d;
+}
+
+.modal-buttons .btn-cancel:hover {
+    background-color: #5a6268;
+}
+
+/* --- Table Sorting Styles --- */
+table.excel-style thead th.sortable {
+    cursor: pointer;
+    position: relative;
+    padding-right: 25px;
+    color:white;
+}
+
+table.excel-style thead th.sortable::after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    opacity: 0.3;
+}
+
+table.excel-style thead th.sortable[data-sort-direction="asc"]::after {
+    border-bottom-color: #ffffff;
+    opacity: 1;
+    top: 12px;
+}
+
+table.excel-style thead th.sortable[data-sort-direction="desc"]::after {
+    border-top-color: white;
+    opacity: 1;
+}
+
+/* --- Table Filtering Styles --- */
+thead .filter-row th {
+    padding: 5px 8px;
+    background-color: #e9ecef;
+}
+
+thead .filter-row input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 0.9em;
+}
+
+thead .filter-row input:focus {
+    border-color: var(--color-primario-hover);
+    outline: none;
+}
+
+/* --- Overwrite default filter row display --- */
+thead .filter-row {
+    display: none;
+}
+thead .filter-row.visible {
+    display: table-row;
+}
+
+/* Page-specific & Component Styles are now handled globally in gestion.css */
+
+.record-counter {
+    color: #0075ff;
+    font-size: 0.85em;
+    margin: 0;
+}
+
+/* Base button styles moved to gestion.css */
+
+/* Asegurar que las celdas editables sin tipo específico también tengan padding 0 para llenar la celda */
+table.excel-style td.cell-editing {
+    padding: 0 !important;
+}
+
+table.excel-style td.cell-editing input[type="text"] {
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 5px 8px;
+    font-family: inherit;
+    font-size: inherit;
+    box-sizing: border-box;
+    background: transparent;
+    outline: none;
+}
+/* Estilo para el dropdown de edici��n */
+.editable-select {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}

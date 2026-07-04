@@ -1,0 +1,15 @@
+[{
+  "relation": [
+    "delegate_permission/common.handle_all_urls",
+    "delegate_permission/common.get_login_creds"
+  ],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.pastoresalvarez.twa",
+    "sha256_cert_fingerprints": [
+      "83:A2:8F:29:9C:BC:0B:60:B0:04:C3:16:DB:23:FA:F2:7D:56:C4:35:F7:F1:28:E9:99:33:BD:21:1A:8C:FE:5B",
+      "C9:DA:97:60:4D:58:E0:3D:7D:02:97:27:C7:18:8D:45:7D:1F:BA:1C:07:8D:61:BA:63:5B:56:1C:28:B2:6C:74",
+      "4F:57:BE:78:09:6C:2C:04:91:AA:AA:6A:04:49:B3:5A:7B:9C:A3:38:A9:34:FE:24:FB:85:FE:97:57:07:B8:FB"
+    ]
+  }
+}]

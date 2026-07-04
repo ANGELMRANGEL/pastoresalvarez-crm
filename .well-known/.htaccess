@@ -1,0 +1,13 @@
+# Forzar Content-Type y Cache-Control para validación de TWA
+<Files "assetlinks.json">
+    <IfModule mod_headers.c>
+        Header always set Content-Type "application/json; charset=utf-8"
+        Header always set Access-Control-Allow-Origin "*"
+        Header always set Cache-Control "no-cache, no-store, must-revalidate"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
+    </IfModule>
+    <IfModule mod_mime.c>
+        ForceType application/json
+    </IfModule>
+</Files>

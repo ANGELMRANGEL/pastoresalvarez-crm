@@ -1,0 +1,7 @@
+Este es un proyecto de aplicación web en PHP para una organización religiosa (Red Pastores Álvarez / Sistema de Vida). La aplicación tiene dos interfaces de usuario distintas:
+
+1.  **Vista de Escritorio (`/desktop`):** Un panel de administración completo para personal ("Usuarios"). El inicio de sesión se realiza a través de `login.php`, que autentica contra la tabla `USUARIOS` a través de `api/api_login.php` y redirige al `desktop/dashboard.php`.
+
+2.  **Vista Móvil (`/app`):** Una aplicación de campo para "Obreros", "Mayordomos" y otros roles. `app/seguimiento.html` funciona como la página de inicio de sesión y la interfaz principal. Autentica a los usuarios a través de APIs en `app/api/` (como `get_mayordomos_tree.php` y `get_tree_pastor.php`), probablemente contra la tabla `OBREROS`. Después del inicio de sesión, la misma página muestra los datos relevantes para el usuario. Otras páginas en `/app` son para roles móviles específicos.
+
+El directorio raíz `/api` contiene la lógica de backend y los endpoints utilizados tanto por la aplicación de escritorio como por la móvil.

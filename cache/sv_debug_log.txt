@@ -1,0 +1,2764 @@
+Request Method: POST - Session Status: 1
+Request Method: POST - Session Status: 1
+Request Method: POST - Session Status: 1
+Request Method: POST - Session Status: 1
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2025-10-08 12:14:56
+calendario.php started at 2025-10-08 12:14:58
+calendario.php started at 2025-10-08 12:14:59
+calendario.php started at 2025-10-08 12:18:27
+calendario.php started at 2025-10-08 20:36:23
+calendario.php started at 2025-10-08 20:36:35
+calendario.php started at 2025-10-08 20:36:50
+procesar_calendario.php started at 2025-10-08 20:39:56
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Entrenamiento
+    [dia] => 2025-10-15
+    [hora] => 09:09:00
+    [lugar] => Online
+    [convocados] => Mentores
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: update
+Data: nombre_actividad=Entrenamiento, dia=2025-10-15, hora=09:09:00, lugar=Online, convocados=Mentores, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-08 20:39:56
+calendario.php started at 2025-10-08 20:40:11
+calendario.php started at 2025-10-08 20:40:11
+procesar_calendario.php started at 2025-10-08 20:40:15
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-08 20:40:16
+calendario.php started at 2025-10-08 20:43:23
+procesar_calendario.php started at 2025-10-08 20:43:44
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => 132
+    [dia] => 2026-06-16
+    [hora] => 10:10
+    [lugar] => Online
+    [convocados] => Ambos
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: add
+Data: nombre_actividad=132, dia=2026-06-16, hora=10:10, lugar=Online, convocados=Ambos, event_id=
+Attempting to add event.
+Exception caught: Duplicate entry '0' for key 'PRIMARY'
+Redirecting with message:  and error: Ocurrió un error en la operación: Duplicate entry '0' for key 'PRIMARY'
+calendario.php started at 2025-10-08 20:43:44
+procesar_calendario.php started at 2025-10-08 20:44:39
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => Entrenamiento
+    [dia] => 2025-10-16
+    [hora] => 09:00
+    [lugar] => LA FENTUE
+    [convocados] => Hacedores
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: add
+Data: nombre_actividad=Entrenamiento, dia=2025-10-16, hora=09:00, lugar=LA FENTUE, convocados=Hacedores, event_id=
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-10-08 20:44:39
+calendario.php started at 2025-10-09 16:23:48
+calendario.php started at 2025-10-09 16:25:31
+procesar_calendario.php started at 2025-10-09 16:27:27
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Reunión de Red
+    [dia] => 2025-10-16
+    [hora] => 09:00:00
+    [lugar] => Edif Escuela - La Fuente
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+)
+
+Action: update
+Data: nombre_actividad=Reunión de Red, dia=2025-10-16, hora=09:00:00, lugar=Edif Escuela - La Fuente, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-09 16:27:27
+procesar_calendario.php started at 2025-10-09 16:28:10
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-09 16:28:10
+procesar_calendario.php started at 2025-10-09 16:28:22
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-09 16:28:23
+calendario.php started at 2025-10-09 16:28:26
+calendario.php started at 2025-10-09 16:28:27
+calendario.php started at 2025-10-09 16:34:41
+calendario.php started at 2025-10-09 16:54:03
+procesar_calendario.php started at 2025-10-09 16:54:12
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-09 16:54:12
+procesar_calendario.php started at 2025-10-09 16:54:57
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => REUNIÓN MENSUAL
+    [dia] => 2025-10-16
+    [hora] => 09:00:00
+    [lugar] => LA FUENTE
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: update
+Data: nombre_actividad=REUNIÓN MENSUAL, dia=2025-10-16, hora=09:00:00, lugar=LA FUENTE, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-09 16:54:57
+procesar_calendario.php started at 2025-10-09 16:55:07
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-09 16:55:07
+procesar_calendario.php started at 2025-10-09 16:55:40
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => REUNIÓN MENSUAL
+    [dia] => 2025-10-11
+    [hora] => 09:00
+    [lugar] => Edif Escuela
+    [convocados] => Toda la Red
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: add
+Data: nombre_actividad=REUNIÓN MENSUAL, dia=2025-10-11, hora=09:00, lugar=Edif Escuela, convocados=Toda la Red, event_id=
+Attempting to add event.
+Exception caught: Duplicate entry '0' for key 'PRIMARY'
+Redirecting with message:  and error: Ocurrió un error en la operación: Duplicate entry '0' for key 'PRIMARY'
+calendario.php started at 2025-10-09 16:55:40
+calendario.php started at 2025-10-09 20:11:21
+procesar_calendario.php started at 2025-10-09 20:11:26
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Entrenamiento
+    [dia] => 2025-10-16
+    [hora] => 09:00:00
+    [lugar] => LA FENTUE
+    [convocados] => Mentores
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: update
+Data: nombre_actividad=Entrenamiento, dia=2025-10-16, hora=09:00:00, lugar=LA FENTUE, convocados=Mentores, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-09 20:11:26
+procesar_calendario.php started at 2025-10-09 20:11:33
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Entrenamiento
+    [dia] => 2025-10-16
+    [hora] => 09:00:00
+    [lugar] => LA FENTUE
+    [convocados] => Mentores
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: update
+Data: nombre_actividad=Entrenamiento, dia=2025-10-16, hora=09:00:00, lugar=LA FENTUE, convocados=Mentores, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-09 20:11:33
+procesar_calendario.php started at 2025-10-09 20:11:38
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Entrenamienta
+    [dia] => 2025-10-16
+    [hora] => 09:00:00
+    [lugar] => LA FENTUE
+    [convocados] => Hacedores
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: update
+Data: nombre_actividad=Entrenamienta, dia=2025-10-16, hora=09:00:00, lugar=LA FENTUE, convocados=Hacedores, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-09 20:11:38
+calendario.php started at 2025-10-09 20:11:46
+calendario.php started at 2025-10-09 20:17:41
+procesar_calendario.php started at 2025-10-09 20:17:49
+POST Data: Array
+(
+    [event_id] => 2
+    [nombre_actividad] => REUNION MENSUAL OCTUBRE
+    [dia] => 2025-10-11
+    [hora] => 09:00:00
+    [lugar] => Edif Escuela
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: update
+Data: nombre_actividad=REUNION MENSUAL OCTUBRE, dia=2025-10-11, hora=09:00:00, lugar=Edif Escuela, convocados=Toda la Red, event_id=2
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-10-09 20:17:50
+procesar_calendario.php started at 2025-10-09 20:18:14
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => REUNION MENTORES
+    [dia] => 2025-10-11
+    [hora] => 11:00
+    [lugar] => Edif Escuela
+    [convocados] => Mentores
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+)
+
+Action: add
+Data: nombre_actividad=REUNION MENTORES, dia=2025-10-11, hora=11:00, lugar=Edif Escuela, convocados=Mentores, event_id=
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-10-09 20:18:14
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2025-10-17 13:28:05
+procesar_calendario.php started at 2025-10-17 13:33:57
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00
+    [lugar] => Encuentro - Beraca
+    [convocados] => Toda la Red
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+)
+
+Action: add
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00, lugar=Encuentro - Beraca, convocados=Toda la Red, event_id=
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-10-17 13:33:57
+procesar_calendario.php started at 2025-10-17 13:34:03
+POST Data: Array
+(
+    [event_id] => 2
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+)
+
+Attempting to delete event.
+Event deleted successfully.
+Redirecting with message: Evento eliminado correctamente. and error: 
+calendario.php started at 2025-10-17 13:34:03
+procesar_calendario.php started at 2025-10-17 13:34:06
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-17 13:34:06
+procesar_calendario.php started at 2025-10-17 13:34:12
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-17 13:34:12
+calendario.php started at 2025-10-18 03:52:32
+calendario.php started at 2025-10-18 15:43:06
+calendario.php started at 2025-10-18 15:44:11
+procesar_calendario.php started at 2025-10-18 15:46:05
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2025-11-15
+    [hora] => 06:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+    [user_id] => 1
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: add
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2025-11-15, hora=06:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-10-18 15:46:05
+procesar_calendario.php started at 2025-10-18 15:46:29
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+    [user_id] => 1
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 15:46:29
+procesar_calendario.php started at 2025-10-18 15:46:45
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+    [user_id] => 1
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 15:46:45
+procesar_calendario.php started at 2025-10-18 15:46:48
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Encuentro - Berac
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Encuentro - Berac, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 15:46:48
+procesar_calendario.php started at 2025-10-18 15:46:54
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:15
+    [lugar] => Encuentro - Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:15, lugar=Encuentro - Beraca, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 15:46:54
+procesar_calendario.php started at 2025-10-18 15:47:45
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-11-21
+    [hora] => 06:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+    [user_id] => 1
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: add
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-11-21, hora=06:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-10-18 15:47:45
+calendario.php started at 2025-10-18 16:04:56
+procesar_calendario.php started at 2025-10-18 16:05:08
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Encuentro - Valle de Beraca
+    [convocados] => Toda la Red
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: add
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Encuentro - Valle de Beraca, convocados=Toda la Red, event_id=0
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-10-18 16:05:08
+procesar_calendario.php started at 2025-10-18 16:05:17
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Encuentro - Valle de Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Encuentro - Valle de Beraca, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:05:17
+procesar_calendario.php started at 2025-10-18 16:05:41
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:05:41
+procesar_calendario.php started at 2025-10-18 16:05:43
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:05:44
+procesar_calendario.php started at 2025-10-18 16:08:08
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:08
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:08
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:08
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:08
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:09
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:10
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:10
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:12
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:08:13
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 17512188
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:08:55
+procesar_calendario.php started at 2025-10-18 16:09:06
+POST Data: Array
+(
+    [event_id] => 0
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:09:07
+procesar_calendario.php started at 2025-10-18 16:09:15
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Encuentro
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Encuentro, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:09:15
+calendario.php started at 2025-10-18 16:09:49
+calendario.php started at 2025-10-18 16:10:56
+procesar_calendario.php started at 2025-10-18 16:11:02
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Encuentro
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Encuentro, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:11:02
+procesar_calendario.php started at 2025-10-18 16:12:01
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:01
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:01
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:01
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:01
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:01
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:01
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:01
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:01
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:02
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:03
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:03
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:03
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:03
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:03
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+procesar_calendario.php started at 2025-10-18 16:12:03
+POST Data: Array
+(
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:12:31
+procesar_calendario.php started at 2025-10-18 16:12:39
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Encuentro
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Encuentro, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:12:39
+procesar_calendario.php started at 2025-10-18 16:12:47
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Encuentro - Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Encuentro - Beraca, convocados=Toda la Red, event_id=0
+Redirecting with message:  and error: 
+calendario.php started at 2025-10-18 16:12:48
+calendario.php started at 2025-10-18 16:15:56
+calendario.php started at 2025-10-18 16:15:59
+procesar_calendario.php started at 2025-10-18 16:16:05
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Encuentro
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Encuentro, convocados=Toda la Red, event_id=0
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-10-18 16:16:05
+calendario.php started at 2025-10-18 16:16:31
+procesar_calendario.php started at 2025-10-18 16:22:11
+POST Data: Array
+(
+    [event_id] => 0
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=0
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-10-18 16:22:12
+calendario.php started at 2025-10-18 16:22:28
+procesar_calendario.php started at 2025-10-18 16:22:37
+POST Data: Array
+(
+    [event_id] => 1
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=1
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-10-18 16:22:37
+procesar_calendario.php started at 2025-10-18 16:23:07
+POST Data: Array
+(
+    [event_id] => 1
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2025-11-15
+    [hora] => 06:00:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2025-11-15, hora=06:00:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=1
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-10-18 16:23:07
+procesar_calendario.php started at 2025-10-18 16:23:22
+POST Data: Array
+(
+    [event_id] => 2
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=2
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-10-18 16:23:22
+procesar_calendario.php started at 2025-10-18 16:23:26
+POST Data: Array
+(
+    [event_id] => 5
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Attempting to delete event.
+Event deleted successfully.
+Redirecting with message: Evento eliminado correctamente. and error: 
+calendario.php started at 2025-10-18 16:23:27
+procesar_calendario.php started at 2025-10-18 16:23:29
+POST Data: Array
+(
+    [event_id] => 4
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Attempting to delete event.
+Event deleted successfully.
+Redirecting with message: Evento eliminado correctamente. and error: 
+calendario.php started at 2025-10-18 16:23:29
+procesar_calendario.php started at 2025-10-18 16:23:37
+POST Data: Array
+(
+    [event_id] => 3
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-06-20
+    [hora] => 06:00:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: add
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-06-20, hora=06:00:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=3
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-10-18 16:23:38
+procesar_calendario.php started at 2025-10-18 16:23:43
+POST Data: Array
+(
+    [event_id] => 3
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Attempting to delete event.
+Event deleted successfully.
+Redirecting with message: Evento eliminado correctamente. and error: 
+calendario.php started at 2025-10-18 16:23:43
+procesar_calendario.php started at 2025-10-18 16:24:43
+POST Data: Array
+(
+    [event_id] => 6
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2026-11-21
+    [hora] => 06:00:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2026-11-21, hora=06:00:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=6
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-10-18 16:24:43
+calendario.php started at 2025-10-18 16:26:24
+calendario.php started at 2025-10-18 16:31:11
+calendario.php started at 2025-10-18 16:31:25
+procesar_calendario.php started at 2025-10-18 16:31:59
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => REUNION MENSUAL
+    [dia] => 2025-10-18
+    [hora] => 09:00
+    [lugar] => Edif Escuela
+    [convocados] => Toda la Red
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 999
+    [username] => Arangel
+    [role] => Admin
+    [user_id] => 999
+    [user_type] => desktop
+    [cedula] => 
+    [user_name] => Angel Rangel
+    [user_rol] => Obrero
+)
+
+Action: add
+Data: nombre_actividad=REUNION MENSUAL, dia=2025-10-18, hora=09:00, lugar=Edif Escuela, convocados=Toda la Red, event_id=
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-10-18 16:31:59
+calendario.php started at 2025-10-18 16:32:29
+calendario.php started at 2025-10-18 16:32:30
+calendario.php started at 2025-10-18 16:32:32
+calendario.php started at 2025-10-18 16:32:55
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2025-10-20 05:26:38
+calendario.php started at 2025-10-20 05:27:06
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2025-10-25 22:53:09
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2025-10-31 19:27:57
+calendario.php started at 2025-11-02 13:13:37
+procesar_calendario.php started at 2025-11-02 13:13:55
+POST Data: Array
+(
+    [event_id] => 2
+    [nombre_actividad] => Encuentro con el Espíritu Santo
+    [dia] => 2025-11-29
+    [hora] => 06:00:00
+    [lugar] => Valle de Beraca
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+    [user_id] => 1
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: update
+Data: nombre_actividad=Encuentro con el Espíritu Santo, dia=2025-11-29, hora=06:00:00, lugar=Valle de Beraca, convocados=Toda la Red, event_id=2
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-11-02 13:13:55
+procesar_calendario.php started at 2025-11-02 13:14:55
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => Reunión de Red
+    [dia] => 2025-11-08
+    [hora] => 09:30
+    [lugar] => Edificio Escuela - La Fuente
+    [convocados] => Toda la Red
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+    [user_id] => 1
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: add
+Data: nombre_actividad=Reunión de Red, dia=2025-11-08, hora=09:30, lugar=Edificio Escuela - La Fuente, convocados=Toda la Red, event_id=
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-11-02 13:14:55
+procesar_calendario.php started at 2025-11-02 13:15:53
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => Reunión de Enlaces
+    [dia] => 2025-11-15
+    [hora] => 09:30
+    [lugar] => Edificio Escuela - La Fuente
+    [convocados] => Toda la Red
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+    [user_id] => 1
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: add
+Data: nombre_actividad=Reunión de Enlaces, dia=2025-11-15, hora=09:30, lugar=Edificio Escuela - La Fuente, convocados=Toda la Red, event_id=
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-11-02 13:15:54
+procesar_calendario.php started at 2025-11-02 13:16:26
+POST Data: Array
+(
+    [event_id] => 1
+    [action_delete] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Pastor
+    [role] => Pastor
+    [user_id] => 1
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Attempting to delete event.
+Event deleted successfully.
+Redirecting with message: Evento eliminado correctamente. and error: 
+calendario.php started at 2025-11-02 13:16:27
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2025-11-03 22:52:20
+calendario.php started at 2025-11-04 18:07:21
+procesar_calendario.php started at 2025-11-04 18:08:18
+POST Data: Array
+(
+    [event_id] => 8
+    [nombre_actividad] => Reunión de Red
+    [dia] => 2025-11-08
+    [hora] => 09:00
+    [lugar] => Edificio Escuela - La Fuente
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 11
+    [username] => CEvangelismo
+    [role] => Admin
+    [user_id] => 11
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: update
+Data: nombre_actividad=Reunión de Red, dia=2025-11-08, hora=09:00, lugar=Edificio Escuela - La Fuente, convocados=Toda la Red, event_id=8
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-11-04 18:08:18
+procesar_calendario.php started at 2025-11-04 18:08:55
+POST Data: Array
+(
+    [event_id] => 9
+    [nombre_actividad] => Reunión de Enlaces
+    [dia] => 2025-11-15
+    [hora] => 10:30
+    [lugar] => Edificio Escuela - La Fuente
+    [convocados] => Coordinadores
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 11
+    [username] => CEvangelismo
+    [role] => Admin
+    [user_id] => 11
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: update
+Data: nombre_actividad=Reunión de Enlaces, dia=2025-11-15, hora=10:30, lugar=Edificio Escuela - La Fuente, convocados=Coordinadores, event_id=9
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-11-04 18:08:55
+procesar_calendario.php started at 2025-11-04 18:09:21
+POST Data: Array
+(
+    [event_id] => 9
+    [nombre_actividad] => Reunión de Enlaces
+    [dia] => 2025-11-15
+    [hora] => 10:30:00
+    [lugar] => Edificio Escuela - La Fuente
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 11
+    [username] => CEvangelismo
+    [role] => Admin
+    [user_id] => 11
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: update
+Data: nombre_actividad=Reunión de Enlaces, dia=2025-11-15, hora=10:30:00, lugar=Edificio Escuela - La Fuente, convocados=Toda la Red, event_id=9
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2025-11-04 18:09:21
+calendario.php started at 2025-11-04 18:09:40
+procesar_calendario.php started at 2025-11-04 18:11:04
+POST Data: Array
+(
+    [event_id] => 
+    [nombre_actividad] => Reunión de Mentores
+    [dia] => 2025-11-10
+    [hora] => 20:30
+    [lugar] => Vía remota
+    [convocados] => Mentores
+    [action_add] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 11
+    [username] => CEvangelismo
+    [role] => Admin
+    [user_id] => 11
+    [user_type] => desktop
+    [cedula] => 
+)
+
+Action: add
+Data: nombre_actividad=Reunión de Mentores, dia=2025-11-10, hora=20:30, lugar=Vía remota, convocados=Mentores, event_id=
+Attempting to add event.
+Event added successfully.
+Redirecting with message: Evento añadido correctamente. and error: 
+calendario.php started at 2025-11-04 18:11:04
+calendario.php started at 2025-11-05 00:15:53
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2026-01-12 15:25:21
+calendario.php started at 2026-01-12 15:25:32
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2026-01-17 04:31:35
+calendario.php started at 2026-01-21 21:22:01
+calendario.php started at 2026-01-21 21:22:30
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2026-02-20 22:19:54
+procesar_calendario.php started at 2026-02-20 22:20:03
+POST Data: Array
+(
+    [event_id] => 11
+    [nombre_actividad] => Encuentro de Jóvenes (Reforma)
+    [dia] => 2026-03-28
+    [hora] => 07:00:00
+    [lugar] => VALLE DE BERACA
+    [convocados] => Toda la Red
+    [action_update] => 
+)
+
+Session Data: Array
+(
+    [loggedin] => 1
+    [userid] => 1
+    [username] => Juan L Álvarez
+    [role] => Pastor
+    [user_id] => 1
+    [user_type] => desktop
+    [cedula] => 
+    [user_rol] => Pastor
+    [user_cedula] => 7271930
+)
+
+Action: update
+Data: nombre_actividad=Encuentro de Jóvenes (Reforma), dia=2026-03-28, hora=07:00:00, lugar=VALLE DE BERACA, convocados=Toda la Red, event_id=11
+Attempting to update event.
+Event updated successfully.
+Redirecting with message: Evento actualizado correctamente. and error: 
+calendario.php started at 2026-02-20 22:20:03
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2026-03-14 23:29:48
+calendario.php started at 2026-03-14 23:29:52
+calendario.php started at 2026-03-14 23:29:56
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2026-04-08 23:18:08
+calendario.php started at 2026-04-08 23:21:41
+calendario.php started at 2026-04-09 04:06:20
+calendario.php started at 2026-04-09 04:22:55
+calendario.php started at 2026-04-09 04:23:45
+calendario.php started at 2026-04-09 04:34:33
+calendario.php started at 2026-04-09 04:34:34
+calendario.php started at 2026-04-09 04:50:35
+calendario.php started at 2026-04-09 05:11:37
+calendario.php started at 2026-04-09 05:11:39
+calendario.php started at 2026-04-09 05:11:40
+calendario.php started at 2026-04-09 05:17:17
+calendario.php started at 2026-04-09 05:29:21
+Execution of api_pasar_alcance.php started.
+Execution of api_pasar_alcance.php started.
+calendario.php started at 2026-05-06 19:42:50
+calendario.php started at 2026-05-06 19:42:51

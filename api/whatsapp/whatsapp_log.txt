@@ -1,0 +1,19 @@
+
+2026-02-01 00:36:29 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":25350327,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-02-01 00:39:52 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":25350679,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-02-01 00:43:55 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":25351097,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-02-01 00:44:08 | Tel: +584127529976 | Code: 429 | Resp: {"message":"You are on a free trial. You can send 1 message every 1 minute.","retry_after":47,"help":"Upgrade to a paid plan to increase your rate limit."} | Err: 
+2026-02-01 00:48:56 | Tel: +584127529976 | Code: 200 | Resp: {"success":true,"data":{"msgId":25351624,"jid":"+584127529976","status":"in_progress"}} | Err: 
+2026-02-01 00:51:55 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":25351927,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-02-01 00:55:43 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":25352291,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-02-01 01:39:46 | CHAT VIEW: Buscando '04243612123' -> LIKE '%4243612123'
+2026-02-01 01:40:46 | CHAT VIEW: Buscando '04243612123' -> LIKE '%4243612123'
+2026-02-01 01:41:46 | CHAT VIEW: Buscando '04243612123' -> LIKE '%4243612123'
+2026-02-01 01:42:46 | CHAT VIEW: Buscando '04243612123' -> LIKE '%4243612123'
+2026-02-01 01:43:46 | CHAT VIEW: Buscando '04243612123' -> LIKE '%4243612123'
+2026-03-14 23:51:11 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":34541478,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-03-14 23:51:11 | DB Error: Unknown column 'tipo' in 'field list'
+2026-03-15 00:07:03 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":34543810,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-03-15 00:36:47 | Tel: +584243612123 | Code: 200 | Resp: {"success":true,"data":{"msgId":34547372,"jid":"+584243612123","status":"in_progress"}} | Err: 
+2026-03-15 00:36:50 | Tel: +584243612123 | Code: 429 | Resp: {"message":"You have account protection enabled. You can only send 1 message every 5 seconds.","retry_after":2,"help":"You can disable Account Protection from your session settings page."} | Err: 
+2026-04-27 21:18:12 | Tel: +584125055118 | Code: 200 | Resp: {"success":true,"data":{"msgId":44432820,"jid":"+584125055118","status":"in_progress"}} | Err: 

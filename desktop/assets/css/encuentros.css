@@ -1,0 +1,141 @@
+/* Estilos específicos para la gestión de encuentros - Rediseño Premium */
+
+/* Sistema de Pestañas (Tabs) */
+.tabs-nav {
+    border: 1px solid #cbd5e1;
+}
+
+.tab-btn {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn:hover {
+    color: #0f172a !important;
+    background: rgba(15, 23, 42, 0.05) !important;
+}
+
+.tab-btn.active:hover {
+    color: white !important;
+    background: #002646 !important;
+}
+
+.tab-content {
+    animation: fadeInTab 0.4s ease;
+}
+
+@keyframes fadeInTab {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tarjetas de Estadísticas (Metric Cards Grid) */
+.stat-card-grid {
+    margin-top: 5px;
+}
+
+.stat-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.15), 0 8px 8px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Colores de las filas de la tabla de encuentristas */
+.participante-row {
+    background-color: #f0fdf4 !important; /* Verde menta muy claro */
+    color: #1e293b !important;
+}
+
+.candidato-row {
+    background-color: #f8fafc !important; /* Gris/azul suave */
+    color: #64748b !important;
+    font-style: italic;
+}
+
+/* Celdas deshabilitadas dentro de las filas de candidatos */
+.candidato-row .cell-disabled {
+    background-color: #f1f5f9 !important;
+    cursor: not-allowed;
+    color: #94a3b8 !important;
+}
+
+/* Estilos para el Dropdown Global de Edición */
+.custom-dropdown-options--global {
+    position: fixed;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    z-index: 11000;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 6px 0;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.custom-dropdown-option {
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: #334155;
+    font-weight: 500;
+}
+
+.custom-dropdown-option:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.custom-dropdown-option.selected {
+    background-color: #003764;
+    color: white;
+}
+
+/* Efecto de carga en celdas */
+.cell-saving {
+    background-color: #fef08a !important; /* Amarillo claro */
+    animation: pulse-saving 1s infinite alternate;
+}
+
+@keyframes pulse-saving {
+    from { opacity: 1; }
+    to { opacity: 0.6; }
+}
+
+.cell-saved {
+    background-color: #dcfce7 !important; /* Verde claro */
+    transition: background-color 0.5s;
+}
+
+.cell-error {
+    background-color: #fee2e2 !important; /* Rojo claro */
+    color: #991b1b !important;
+}
+
+/* Centrado del badge reforma */
+.reforma-badge {
+    background: #003764;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+    font-weight: bold;
+    display: inline-block;
+    vertical-align: middle;
+}
